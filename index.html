@@ -273,7 +273,7 @@
           <span id="unsavedChangesBadge" class="hidden w-2 h-2 rounded-full bg-amber-300 animate-ping ml-1"></span>
         </button>
 
-        <button onclick="openCreateProgramModal()" class="px-3.5 py-1.5 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow flex items-center space-x-1.5 transition">
+        <button id="btnCreateProgInDay" onclick="openCreateProgramModal()" class="px-3.5 py-1.5 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-plus"></i>
           <span>Tạo chương trình</span>
         </button>
@@ -902,6 +902,18 @@
 
       // 3. Nạp dữ liệu ban đầu
       loadInitialData();
+
+      // 4. Tự động đồng bộ khi quay lại tab (giữa các lần cập nhật cách nhau tối thiểu 10 giây)
+      let lastSyncTs = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && state.currentUser && state.currentUser.role === "Quản trị" && !state.hasUnsavedDispatchChanges) {
+          const now = Date.now();
+          if (now - lastSyncTs >= 10000) {
+            lastSyncTs = now;
+            loadInitialData();
+          }
+        }
+      });
     });
 
     // ---------------- KIỂM TRA KHÓA TÀI KHOẢN ----------------
@@ -1612,6 +1624,15 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
         const totalRegistered = allDayCTV.length;
         const hasPrograms = progs.length > 0;
+        const myPhoneCal = state.currentUser ? String(state.currentUser.sdt || state.currentUser.phone || "").replace(/\D/g, "") : "";
+        const myRegCal = myPhoneCal ? allDayCTV.find(r => {
+          const p = String(r.phone || r.sdt || (r.user && (r.user.phone || r.user.sdt)) || "").replace(/\D/g, "");
+          return p && (p === myPhoneCal || p.endsWith(myPhoneCal) || myPhoneCal.endsWith(p));
+        }) : null;
+        const myDay = myRegCal && myRegCal.shiftType === "Cả ngày";
+        const myMorn = myRegCal && (myRegCal.shiftType === "Buổi sáng" || myDay);
+        const myAft = myRegCal && (myRegCal.shiftType === "Buổi chiều" || myDay);
+        const myEve = myRegCal && (myRegCal.shiftType === "Buổi tối" || myRegCal.eveningShift === "Có");
 
         // 1. Kiểm tra thiếu người (theo từng ca hoặc tổng số)
         const isShortage = (totalNeedMorning > 0 && regMorn < totalNeedMorning) ||
@@ -1629,25 +1650,27 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         let numberColor = "text-slate-800";
         let statusBadgeHtml = "";
 
+        const buildDayBottom = (cls) => `<div class="w-full flex items-center justify-between text-[9px] sm:text-[11px] ${cls} px-0.5"><span class="truncate">${progs.length} CT</span><span class="truncate">${totalNeeded} CTV</span></div>`;
+
         if (isPast) {
           cardStyle = "bg-slate-100/90 border-slate-200 text-slate-400 opacity-60";
           numberColor = "text-slate-500";
           statusBadgeHtml = hasPrograms 
-            ? `<span class="text-[9px] sm:text-[11px] font-bold text-slate-500 truncate">${totalNeeded} CTV</span>`
+            ? buildDayBottom("font-bold text-slate-500")
             : `<span class="text-[9px] sm:text-[11px] font-semibold text-slate-400">Trống</span>`;
         } else if (hasPrograms) {
           if (isShortage) {
             // Thiếu người: Màu đỏ nhạt
             cardStyle = "bg-rose-50/60 border-2 border-rose-400 hover:border-rose-500";
-            statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-rose-600 truncate">${totalNeeded} CTV</span>`;
+            statusBadgeHtml = buildDayBottom("font-black text-rose-600");
           } else if (!isFullyAssigned) {
             // Đủ người nhưng chưa phân bổ xong vào các trường: Màu vàng nhạt
             cardStyle = "bg-amber-50/70 border-2 border-amber-400 hover:border-amber-500";
-            statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-amber-700 truncate">${totalNeeded} CTV</span>`;
+            statusBadgeHtml = buildDayBottom("font-black text-amber-700");
           } else {
             // Đủ người và đã phân bổ xong: Màu xanh nhạt
             cardStyle = "bg-emerald-50/60 border-2 border-emerald-500 hover:border-emerald-600";
-            statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-emerald-700 truncate">${totalNeeded} CTV</span>`;
+            statusBadgeHtml = buildDayBottom("font-black text-emerald-700");
           }
         } else {
           // Ngày trống
@@ -1655,12 +1678,13 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
           statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-bold text-emerald-600">Trống</span>`;
         }
 
+        const checkIcon = `<i class="fa-solid fa-check text-[8px] text-emerald-600 absolute -top-2.5 left-1/2 -translate-x-1/2 font-black"></i>`;
         const dotsHtml = `
           <div class="flex items-center justify-center gap-1 sm:gap-1.5 my-0.5 sm:my-1 h-2">
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasDayShift ? 'bg-rose-500' : 'invisible'}" title="Cả ngày"></span>
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasMorningShift ? 'bg-amber-400' : 'invisible'}" title="Buổi sáng"></span>
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasAfternoonShift ? 'bg-sky-500' : 'invisible'}" title="Buổi chiều"></span>
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasEveningShift ? 'bg-slate-800' : 'invisible'}" title="Buổi tối"></span>
+            <span class="relative inline-flex items-center justify-center w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasDayShift ? 'bg-rose-500' : (myDay ? 'bg-transparent' : 'invisible')}" title="Cả ngày">${myDay ? checkIcon : ''}</span>
+            <span class="relative inline-flex items-center justify-center w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasMorningShift ? 'bg-amber-400' : (myMorn ? 'bg-transparent' : 'invisible')}" title="Buổi sáng">${myMorn ? checkIcon : ''}</span>
+            <span class="relative inline-flex items-center justify-center w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasAfternoonShift ? 'bg-sky-500' : (myAft ? 'bg-transparent' : 'invisible')}" title="Buổi chiều">${myAft ? checkIcon : ''}</span>
+            <span class="relative inline-flex items-center justify-center w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasEveningShift ? 'bg-slate-800' : (myEve ? 'bg-transparent' : 'invisible')}" title="Buổi tối">${myEve ? checkIcon : ''}</span>
           </div>
         `;
 
@@ -1905,7 +1929,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       const isManager = checkIsManager();
 
       const btnDispatch = document.getElementById("btnOpenDispatch");
-      if (btnDispatch) btnDispatch.classList.toggle("hidden", !isManager);
+      if (btnDispatch) btnDispatch.classList.toggle("hidden", !state.currentUser || state.currentUser.role !== "Quản trị");
 
       if (!state.dayRegistrations) state.dayRegistrations = {};
       if (!state.dayRegistrations[dateStr]) state.dayRegistrations[dateStr] = [];
@@ -1944,6 +1968,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       } else {
         regBoxHtml = `
           <div class="bg-indigo-50/50 border border-indigo-100 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <p class="w-full text-xs font-semibold text-indigo-700"><i class="fa-solid fa-circle-info mr-1.5"></i>Bạn hãy chọn ca đăng ký và ấn nút đăng ký lịch</p>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="font-black text-slate-700 mr-1">Chọn ca:</span>
               
@@ -1964,6 +1989,14 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
                 <input type="checkbox" id="regShift_afternoon" onchange="handleDayShiftToggle('afternoon')" class="accent-indigo-600 w-4 h-4 rounded">
                 <span class="text-sky-700 font-extrabold">Buổi chiều</span>
               </label>
+
+              ${progs.some(p => p.hasEvening || Number(p.quotaEvening) > 0) ? `
+              <!-- Checkbox Ca tối -->
+              <label class="flex items-center space-x-1.5 bg-white border border-slate-300 px-3 py-1.5 rounded-xl font-bold cursor-pointer select-none">
+                <input type="checkbox" id="regShift_evening" class="accent-indigo-600 w-4 h-4 rounded">
+                <span class="text-indigo-900 font-extrabold">Ca tối 🌙</span>
+              </label>
+              ` : ''}
 
               <!-- Dropdown Tỉnh/TP -->
               <div class="flex items-center space-x-1.5 ml-1 sm:ml-2">
@@ -2003,6 +2036,11 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
           const regCount = regs.length;
           const isFull = regCount >= totalNeeded && totalNeeded > 0;
 
+          const btnCreateDay = document.getElementById("btnCreateProgInDay");
+          if (btnCreateDay) {
+            btnCreateDay.classList.toggle("hidden", !state.currentUser || state.currentUser.role !== "Quản trị");
+          }
+
           progsHtml += `
             <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1.5 flex-1">
@@ -2011,7 +2049,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
                   <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock mr-1"></i>Có mặt: ${p.arrivalTime}</span>
                   ${p.hasEvening ? '<span class="text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg">🌙 Có ca tối</span>' : ''}
                 </div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${p.schoolName}</h3>
+                <h3 onclick="openProgramDetail('${p.id}')" class="text-base sm:text-lg font-bold text-slate-900 hover:text-aba-blue cursor-pointer transition leading-snug">${p.schoolName}</h3>
                 <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-rose-500 mr-1.5"></i>${p.location}</p>
                 
                 <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
@@ -2147,6 +2185,10 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
     // 2. MỞ VÀ RENDER GIAO DIỆN PHÂN BỔ NHÂN SỰ TOÀN MÀN HÌNH (CHUẨN ẢNH 1)
     // =========================================================================
     function openDispatchManagementView() {
+      if (!state.currentUser || state.currentUser.role !== "Quản trị") {
+        showToast("Không có quyền", "Chỉ tài khoản Quản trị mới có quyền phân bổ nhân sự!", "error");
+        return;
+      }
       const dateStr = state.activeDayStr;
       if (!dateStr) return;
 
@@ -2553,7 +2595,12 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
             <td class="p-2 text-center font-bold ${isGray ? 'text-slate-400' : ''}">${idx + 1}</td>
             <td class="p-2 font-mono font-bold ${isGray ? 'text-slate-500' : ''}">${r.user.maCTV || r.user.id || ""}</td>
             <td class="p-2 font-bold ${isGray ? 'text-slate-700' : ''}">${r.user.hoTen || r.user.name || ""}</td>
-            <td class="p-2 ${isGray ? 'text-slate-500' : ''}">${phone}</td>
+            <td class="p-2 ${isGray ? 'text-slate-500' : ''}">
+              <div class="flex items-center space-x-1.5">
+                <span>${phone}</span>
+                ${phone ? `<a href="tel:${String(phone).replace(/\s+/g, '')}" onclick="event.stopPropagation()" title="Gọi ${phone}" class="w-6 h-6 inline-flex items-center justify-center rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 transition"><i class="fa-solid fa-phone text-[10px]"></i></a>` : ''}
+              </div>
+            </td>
             <td class="p-2 text-center">
               <span class="${isGray ? 'bg-slate-200 text-slate-600 border-slate-300' : 'bg-white/90 text-slate-800 border-slate-200'} px-2 py-0.5 rounded border text-[11px] font-bold">
                 ${r.shiftType}
@@ -2832,6 +2879,10 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
     // Mở modal tạo chương trình và tự động điền ngày chuẩn dd/mm/yyyy
     function openCreateProgramModal(specificDate) {
+      if (!state.currentUser || state.currentUser.role !== "Quản trị") {
+        showToast("Không có quyền", "Chỉ tài khoản Quản trị mới có thể tạo chương trình!", "error");
+        return;
+      }
       const dateInput = document.getElementById("progDate");
       const targetDate = specificDate || state.activeDayStr || new Date().toISOString().split("T")[0];
       
@@ -3479,7 +3530,37 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
     // ---------------- CHỐT DANH SÁCH SANG SHEET PHÂN CÔNG ----------------
     async function confirmFinalizeProgram(progId) {
-      if (!confirm("Chốt danh sách ca làm việc và chuyển dữ liệu sang sheet Phân công?")) return;
+      const ok = await new Promise((resolve) => {
+        const old = document.getElementById("finalizeConfirmModal");
+        if (old) old.remove();
+        const modal = document.createElement("div");
+        modal.id = "finalizeConfirmModal";
+        modal.className = "fixed inset-0 bg-slate-900/75 z-[160] flex items-center justify-center p-4 backdrop-blur-xs";
+        modal.innerHTML = `
+          <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Xác nhận chốt danh sách</h3>
+                <p class="text-xs text-slate-500">Dữ liệu nhân sự sẽ được ghi vào sheet Phân công</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              Chốt danh sách ca làm việc và chuyển dữ liệu sang sheet <strong>Phân công</strong>?
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button id="btnCancelFinalize" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">Hủy</button>
+              <button id="btnOkFinalize" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">Xác nhận chốt</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.querySelector("#btnCancelFinalize").onclick = () => { modal.remove(); resolve(false); };
+        modal.querySelector("#btnOkFinalize").onclick = () => { modal.remove(); resolve(true); };
+      });
+      if (!ok) return;
 
       if (typeof showToast === 'function') {
         showToast("Đang chốt danh sách", "Đang chuyển dữ liệu sang sheet Phân công của file...", "loading");
@@ -4559,6 +4640,21 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         }
 
         if (resData && resData.success && resData.data) {
+          const todayStart = new Date();
+          todayStart.setHours(0, 0, 0, 0);
+          resData.data.chotLich = (resData.data.chotLich || []).filter(item => {
+            const rawDate = String(item.date || item.formattedDate || "").trim();
+            if (!rawDate) return true;
+            let d = null;
+            if (/^\d{4}-\d{2}-\d{2}/.test(rawDate)) {
+              const p = rawDate.slice(0, 10).split("-");
+              d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+            } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(rawDate)) {
+              const p = rawDate.split("/");
+              d = new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0]));
+            }
+            return !d || isNaN(d.getTime()) || d >= todayStart;
+          });
           userHistoryState.data = resData.data;
 
           // Cập nhật số lượng huy hiệu trên từng tab
@@ -4803,15 +4899,41 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       renderNotificationDropdown();
     }
 
-    // Xử lý khi bấm trực tiếp vào 1 thông báo
+    // Xử lý khi bấm trực tiếp vào 1 thông báo: hiện chi tiết thông báo, có nút Truy cập chương trình
     function handleNotificationClick(notiId, progId) {
       saveReadNotificationId(notiId);
       updateSystemNotifications();
-      if (progId && typeof openProgramDetail === "function") {
-        openProgramDetail(progId);
-      }
       const dropdown = document.getElementById("notiDropdown");
       if (dropdown) dropdown.classList.add("hidden");
+
+      const noti = (notificationsList || []).find(n => String(n.id) === String(notiId));
+      if (!noti) return;
+
+      let modal = document.getElementById("notiDetailModal");
+      if (modal) modal.remove();
+
+      modal = document.createElement("div");
+      modal.id = "notiDetailModal";
+      modal.className = "fixed inset-0 bg-slate-900/70 z-[150] flex items-center justify-center p-4 backdrop-blur-xs";
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-slate-400">${noti.time || ""}</span>
+              <h4 class="text-sm font-extrabold text-slate-900 mt-0.5">${noti.title || "Thông báo hệ thống"}</h4>
+            </div>
+            <button onclick="document.getElementById('notiDetailModal')?.remove()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+              <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200">${noti.content || ""}</p>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button onclick="document.getElementById('notiDetailModal')?.remove()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Đóng</button>
+            ${progId ? `<button onclick="document.getElementById('notiDetailModal')?.remove(); if (typeof openProgramDetail === 'function') openProgramDetail('${progId}');" class="px-4 py-2 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow">Truy cập chương trình</button>` : ""}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
     }
 
     function renderNotificationDropdown() {
@@ -5446,7 +5568,10 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
               const rPhone = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
               return !(rPhone === cleanPhone || (cleanPhone.length >= 9 && rPhone.endsWith(cleanPhone.slice(-9))));
             });
-            if (state.activeProgramId === data.programId) renderProgramDetailContent(prog);
+            const detailView = document.getElementById("programDetailView");
+            if (state.activeProgramId === data.programId || (detailView && !detailView.classList.contains("hidden"))) {
+              renderProgramDetailContent(prog);
+            }
             if (state.activeDayStr) renderDayPrograms(state.activeDayStr);
           }
         }
