@@ -160,16 +160,16 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <!-- BỘ NÚT CHUYỂN TUẦN / THÁNG -->
-          <div class="flex items-center bg-slate-200/70 p-1 rounded-xl text-xs font-bold">
-            <button id="btnViewWeek" onclick="switchCalendarView('week')" 
-                    class="px-3 py-1.5 rounded-lg transition bg-white text-aba-blue shadow-xs">
-              <i class="fa-solid fa-calendar-week mr-1"></i>Lịch tuần
-            </button>
-            <button id="btnViewMonth" onclick="switchCalendarView('month')" 
-                    class="px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900">
-              <i class="fa-solid fa-calendar-days mr-1"></i>Lịch tháng
-            </button>
-          </div>
+       <div class="flex items-center bg-slate-200/70 p-1 rounded-xl text-xs font-bold">
+         <button id="btnViewWeek" onclick="switchCalendarView('week')" 
+                 class="px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900">
+           <i class="fa-solid fa-calendar-week mr-1"></i>Lịch tuần
+         </button>
+         <button id="btnViewMonth" onclick="switchCalendarView('month')" 
+                 class="px-3 py-1.5 rounded-lg transition bg-white text-aba-blue shadow-xs font-bold">
+           <i class="fa-solid fa-calendar-days mr-1"></i>Lịch tháng
+         </button>
+       </div>
 
           <!-- NÚT MŨI TÊN TRƯỚC / SAU -->
           <div class="flex items-center space-x-1 bg-white border border-slate-200 p-1 rounded-xl shadow-xs">
@@ -199,29 +199,176 @@
 
   </main>
 
-  <!-- ==================== GIAO DIỆN FULL MÀN HÌNH THEO NGÀY CỤ THỂ ==================== -->
+  <!-- ==================== GIAO DIỆN 1: THÔNG TIN NGÀY (CHUẨN ẢNH 2) ==================== -->
   <div id="dayDetailView" class="fixed inset-0 bg-slate-50 z-40 flex flex-col hidden overflow-y-auto">
-    <div class="sticky top-0 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-xs z-20">
+    <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-3 flex items-center justify-between shadow-xs z-20">
       <div class="flex items-center space-x-3">
-        <button onclick="closeDayDetail()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg flex items-center space-x-1.5 transition">
+        <button onclick="closeDayDetail()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center space-x-1.5 transition">
           <i class="fa-solid fa-arrow-left"></i>
           <span>Quay lại</span>
         </button>
         <div>
-          <h2 id="dayDetailTitle" class="text-base font-bold text-slate-800"></h2>
-          <p id="dayDetailSubtitle" class="text-xs text-slate-500"></p>
+          <h2 id="dayDetailTitle" class="text-base font-extrabold text-slate-800"></h2>
+          <p id="dayDetailSubtitle" class="text-xs text-slate-500 font-medium"></p>
         </div>
       </div>
 
-      <!-- NÚT TẠO CHƯƠNG TRÌNH GÓC TRÊN BÊN PHẢI -->
-      <button id="btnCreateProgInDay" onclick="openCreateProgramModal()" class="px-3.5 py-2 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow flex items-center space-x-1.5 transition">
-        <i class="fa-solid fa-plus"></i>
-        <span>Tạo chương trình</span>
-      </button>
+      <div class="flex items-center space-x-2">
+        <!-- NÚT PHÂN BỔ NHÂN SỰ DÀNH CHO QUẢN TRỊ / ĐIỀU HÀNH (MỞ ẢNH 1) -->
+        <button id="btnOpenDispatch" onclick="openDispatchManagementView()" 
+                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center space-x-1.5 transition hidden">
+          <i class="fa-solid fa-people-arrows"></i>
+          <span>Phân bổ nhân sự</span>
+        </button>
+
+        <!-- NÚT TẠO CHƯƠNG TRÌNH -->
+        <button id="btnCreateProgInDay" onclick="openCreateProgramModal()" 
+                class="px-3.5 py-2 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-plus"></i>
+          <span>Tạo chương trình</span>
+        </button>
+      </div>
     </div>
 
-    <div class="flex-1 max-w-5xl w-full mx-auto p-4 space-y-4">
+    <!-- KHUNG CHỨA NỘI DUNG ẢNH 2 -->
+    <div class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-5 space-y-4">
       <div id="dayProgramsList" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GIAO DIỆN 2: PHÂN BỔ NHÂN SỰ TOÀN MÀN HÌNH (CHUẨN ẢNH 1) ==================== -->
+  <div id="dispatchManagementView" class="fixed inset-0 bg-slate-100 z-50 flex flex-col hidden overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-2.5 flex items-center justify-between shadow-xs z-30">
+      <div class="flex items-center space-x-3">
+        <button onclick="closeDispatchManagementView()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Quay lại</span>
+        </button>
+        <div>
+          <h2 id="dispatchViewTitle" class="text-base font-extrabold text-slate-800"></h2>
+          <p class="text-xs text-slate-500 font-medium">Bấm đăng ký ca hoặc theo dõi tình hình điều phối nhân sự</p>
+        </div>
+      </div>
+
+      <!-- THANH CÔNG CỤ HOÀN TÁC, LÀM LẠI, LƯU -->
+      <div class="flex items-center space-x-2">
+        <button id="btnUndoDispatch" onclick="undoDispatch()" disabled
+                class="px-3 py-1.5 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-2xs hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-1"
+                title="Hoàn tác (Ctrl + Z)">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Hoàn tác (Ctrl+Z)</span>
+        </button>
+
+        <button id="btnRedoDispatch" onclick="redoDispatch()" disabled
+                class="px-3 py-1.5 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-2xs hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-1"
+                title="Làm lại (Ctrl + Y)">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Làm lại (Ctrl+Y)</span>
+        </button>
+
+        <button id="btnSaveDispatch" onclick="triggerSaveDispatch()" 
+                class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>Lưu phân bổ</span>
+          <span id="unsavedChangesBadge" class="hidden w-2 h-2 rounded-full bg-amber-300 animate-ping ml-1"></span>
+        </button>
+
+        <button onclick="openCreateProgramModal()" class="px-3.5 py-1.5 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-plus"></i>
+          <span>Tạo chương trình</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KHUNG CHỨA TOÀN BỘ NỘI DUNG ẢNH 1 (RỘNG 100% 2 BÊN SƯỜN) -->
+    <div class="flex-1 w-full px-6 py-4 space-y-4">
+      <div id="dispatchContentContainer" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CỬA SỔ XÁC NHẬN ĐĂNG KÝ CA LÀM VIỆC HIỆN ĐẠI ==================== -->
+  <div id="dayRegistrationConfirmModal" class="fixed inset-0 bg-slate-900/80 z-[110] flex items-center justify-center p-4 backdrop-blur-xs hidden select-none">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 flex flex-col space-y-4 animate-in fade-in zoom-in duration-150">
+      
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0 border border-indigo-100">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+            Xác nhận đăng ký
+          </span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Xác Nhận Lịch Làm Việc</h3>
+        </div>
+      </div>
+
+      <!-- Thông tin tóm tắt ca & khu vực -->
+      <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Ngày làm việc:</span>
+          <span id="regConfirmModalDate" class="font-bold text-slate-800"></span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Ca đăng ký:</span>
+          <span id="regConfirmModalShift" class="font-extrabold text-indigo-600"></span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Khu vực đăng ký:</span>
+          <span id="regConfirmModalProvince" class="font-bold text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Thông báo chính của hệ thống -->
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Cảm ơn bạn đã đăng ký tham gia chương trình, bộ phận nhân sự sẽ căn cứ theo yêu cầu cụ thể của các chương trình trong ngày này để phân bổ nhân sự phù hợp theo mức độ ưu tiên dựa trên điểm số đánh giá tuyển dụng của bạn.
+      </p>
+
+      <!-- Hộp lưu ý đặc biệt khi người dùng chọn ca CẢ NGÀY -->
+      <div id="regConfirmModalFullDayNotice" class="hidden p-3 bg-amber-50 rounded-2xl border border-amber-200 text-[11px] text-amber-900 leading-relaxed font-medium">
+        <strong class="text-amber-950 font-bold block mb-0.5">⚠️ Lưu ý phân ca:</strong>
+        Bạn đã chọn đăng ký lịch cả ngày, tuy nhiên bộ phận nhân sự sẽ căn cứ theo yêu cầu nhân sự thực tế của các chương trình để phân bổ bạn vào chương trình phù hợp, trong 1 số trường hợp bạn có thể sẽ nhận lịch buổi sáng hoặc buổi chiều.
+      </div>
+
+      <!-- 2 Nút bấm: Từ chối / Đồng ý -->
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+        <button type="button" onclick="closeUserDayRegistrationModal()" 
+                class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Từ chối
+        </button>
+        <button type="button" id="btnConfirmSubmitDayReg" 
+                class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-check"></i>
+          <span>Đồng ý</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== CỬA SỔ XÁC NHẬN XIN RÚT LỊCH HIỆN ĐẠI ==================== -->
+  <div id="withdrawConfirmModal" class="fixed inset-0 bg-slate-900/80 z-[120] flex items-center justify-center p-4 backdrop-blur-xs hidden select-none">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 flex flex-col space-y-4 animate-in fade-in zoom-in duration-150 text-center">
+      <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-xs border border-rose-100">
+        <i class="fa-solid fa-calendar-xmark"></i>
+      </div>
+      <div class="space-y-1">
+        <span class="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">
+          Xác nhận rút lịch
+        </span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Bạn có chắc chắn muốn rút lịch?</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Hệ thống sẽ gỡ thông tin của bạn khỏi danh sách và gửi thông báo trực tiếp đến Ban điều hành.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeWithdrawModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmWithdrawAction" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Xác nhận rút</span>
+        </button>
+      </div>
     </div>
   </div>
   <!-- ==================== GIAO DIỆN ĐĂNG KÝ CHƯƠNG TRÌNH FULL MÀN HÌNH ==================== -->
@@ -379,9 +526,24 @@
           <label class="block font-bold text-slate-700 mb-1">Tên trường *</label>
           <input type="text" id="progSchool" placeholder="VD: THCS Giảng Võ 2" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-aba-blue">
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Địa điểm *</label>
-          <input type="text" id="progLocation" placeholder="VD: Flamingo Đại Lải / Đền Hùng" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-aba-blue">
+        <!-- ĐỊA ĐIỂM VÀ TỈNH / THÀNH PHỐ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Địa điểm *</label>
+            <input type="text" id="progLocation" placeholder="VD: Flamingo Đại Lải / Đền Hùng" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-aba-blue">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tỉnh / Thành phố *</label>
+            <select id="progProvince" onchange="toggleCustomProvinceInput('progProvince', 'progProvinceOtherWrapper')" class="w-full border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:ring-2 focus:ring-aba-blue bg-white">
+              <option value="Hà Nội" selected>Hà Nội</option>
+              <option value="Ninh Bình">Ninh Bình</option>
+              <option value="Phú Thọ">Phú Thọ</option>
+              <option value="OTHER">Tỉnh khác...</option>
+            </select>
+            <div id="progProvinceOtherWrapper" class="hidden mt-1.5">
+              <input type="text" id="progProvinceOther" placeholder="Ghi rõ tên Tỉnh / TP..." class="w-full border rounded-xl p-2 text-xs font-semibold border-amber-300 bg-amber-50/50">
+            </div>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -476,9 +638,24 @@
           <input type="text" id="editProgSchool" class="w-full border rounded-xl p-2.5 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-aba-blue">
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Địa điểm *</label>
-          <input type="text" id="editProgLocation" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-aba-blue">
+        <!-- ĐỊA ĐIỂM VÀ TỈNH / THÀNH PHỐ (SỬA) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Địa điểm *</label>
+            <input type="text" id="editProgLocation" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-aba-blue">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tỉnh / Thành phố *</label>
+            <select id="editProgProvince" onchange="toggleCustomProvinceInput('editProgProvince', 'editProgProvinceOtherWrapper')" class="w-full border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:ring-2 focus:ring-aba-blue bg-white">
+              <option value="Hà Nội" selected>Hà Nội</option>
+              <option value="Ninh Bình">Ninh Bình</option>
+              <option value="Phú Thọ">Phú Thọ</option>
+              <option value="OTHER">Tỉnh khác...</option>
+            </select>
+            <div id="editProgProvinceOtherWrapper" class="hidden mt-1.5">
+              <input type="text" id="editProgProvinceOther" placeholder="Ghi rõ tên Tỉnh / TP..." class="w-full border rounded-xl p-2 text-xs font-semibold border-amber-300 bg-amber-50/50">
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -608,10 +785,11 @@
               <input type="text" id="urgentTime" placeholder="Thời gian *" class="border rounded-lg p-2 text-xs bg-white">
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <input type="number" id="urgentQuota" placeholder="Số lượng CTV *" class="border rounded-lg p-2 text-xs bg-white">
-              <input type="text" id="urgentSalary" placeholder="Mức lương (nếu có)" class="border rounded-lg p-2 text-xs bg-white">
-            </div>
-            <textarea id="urgentReqs" rows="2" placeholder="Yêu cầu nghiệp vụ..." class="w-full border rounded-lg p-2 text-xs bg-white"></textarea>
+           <input type="number" id="urgentQuota" placeholder="Số lượng CTV *" class="border rounded-lg p-2 text-xs bg-white">
+           <input type="text" id="urgentSalary" placeholder="Mức lương (nếu có)" class="border rounded-lg p-2 text-xs bg-white">
+         </div>
+         <input type="tel" id="urgentPhone" placeholder="Số điện thoại liên hệ tuyển gấp * (VD: 0389975487)" class="w-full border rounded-lg p-2 text-xs bg-white font-medium">
+         <textarea id="urgentReqs" rows="2" placeholder="Yêu cầu nghiệp vụ..." class="w-full border rounded-lg p-2 text-xs bg-white"></textarea>
             <button onclick="submitPostUrgentNotice()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 rounded-xl transition">Đăng Ngay</button>
           </div>
         </div>
@@ -641,10 +819,12 @@
       programs: [],
       urgentNotices: [],
       transferRequests: [],
-      adminNotices: [], // Lưu các thông báo dành cho Quản trị/Điều hành
+      adminNotices: [],
+      dayRegistrations: {}, // Lưu đăng ký theo ngày
+      selectedProvinceFilter: 'ALL', // Nút lọc tỉnh thành
       weekOffset: 0,
       monthOffset: 0,
-      calendarView: 'week',
+      calendarView: 'month',
       activeDayStr: null,
       activeProgramId: null,
       pendingRegData: null
@@ -1059,6 +1239,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
           state.urgentNotices = resData.urgentNotices || [];
           state.transferRequests = resData.transferRequests || [];
           state.adminNotices = resData.adminNotices || []; // Nhận danh sách thông báo rút lịch
+          state.dayRegistrations = resData.dayRegistrations || {}; // Nhận danh sách đăng ký theo ngày
           if (state.currentUser && resData.userRole) {
             state.currentUser.role = resData.userRole;
             updateHeaderProfile();
@@ -1082,32 +1263,99 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       if (state.activeDayStr) renderDayPrograms(state.activeDayStr);
     }
 
-    function renderUrgentNotices() {
-      const container = document.getElementById("urgentNoticeContainer");
-      container.innerHTML = "";
-      if (!state.urgentNotices || state.urgentNotices.length === 0) return;
+    // ---------------- HIỂN THỊ CÁC THÔNG BÁO TUYỂN KHẨN CẤP (GHIM ĐẦU TRANG) ----------------
+    // ---------------- HIỂN THỊ CÁC THÔNG BÁO TUYỂN GẤP & GỌI TRỰC TIẾP ----------------
+ function renderUrgentNotices() {
+   const container = document.getElementById("urgentNoticeContainer");
+   if (!container) return;
+   container.innerHTML = "";
+   if (!state.urgentNotices || state.urgentNotices.length === 0) return;
 
-      state.urgentNotices.forEach(n => {
-        const card = document.createElement("div");
-        card.className = "bg-gradient-to-r from-rose-600 to-red-600 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-red-400";
-        card.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex items-center space-x-2">
-              <span class="bg-white text-rose-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">Tuyển Gấp</span>
-              <h4 class="font-bold text-sm tracking-tight">${n.location} - ${n.time}</h4>
-            </div>
-            <p class="text-xs text-rose-100">
-              Cần: <strong class="text-white">${n.quota} CTV</strong> 
-              ${n.salary ? `| Lương: <strong class="text-amber-200">${n.salary}</strong>` : ""} 
-              | Yêu cầu: ${n.requirements || "Nhanh nhẹn, chuẩn giờ"}
-            </p>
-          </div>
-          <button onclick="alert('Vui lòng liên hệ Điều hành để nhận việc gấp!')" class="bg-white text-rose-700 text-xs font-bold px-4 py-2 rounded-xl shadow whitespace-nowrap">
-            Ứng tuyển ngay
-          </button>
-        `;
-        container.appendChild(card);
-      });
+   const isManager = typeof checkIsManager === "function" && checkIsManager();
+
+   state.urgentNotices.forEach(n => {
+     const card = document.createElement("div");
+     card.className = "bg-gradient-to-r from-rose-600 to-red-600 text-white p-4 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-red-400 animate-in fade-in duration-200";
+
+     card.innerHTML = `
+       <div class="space-y-1">
+         <div class="flex items-center space-x-2">
+           <span class="bg-white text-rose-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">Tuyển Gấp</span>
+           <h4 class="font-bold text-sm tracking-tight">${n.location} - ${n.time}</h4>
+         </div>
+         <p class="text-xs text-rose-100">
+           Cần: <strong class="text-white">${n.quota} CTV</strong> 
+           ${n.salary ? `| Lương: <strong class="text-amber-200">${n.salary}</strong>` : ""} 
+           ${n.phone ? `| Liên hệ: <strong class="text-white">${n.phone}</strong>` : ""}
+           | Công việc: ${n.requirements || "Nhanh nhẹn, chuẩn giờ"}
+         </p>
+       </div>
+
+       <div class="flex items-center space-x-2 shrink-0">
+         <!-- NÚT ỨNG TUYỂN CÓ ICON ĐIỆN THOẠI - BẤM VÀO GỌI ĐIỆN TRỰC TIẾP -->
+         <a href="${n.phone ? `tel:${n.phone}` : 'javascript:void(0)'}" 
+            ${n.phone ? '' : `onclick="showToast('Thông báo', 'Chưa có SĐT liên hệ, vui lòng gọi Ban điều hành!', 'error')"`}
+            class="bg-white hover:bg-slate-100 text-rose-700 text-xs font-black px-4 py-2.5 rounded-xl shadow-md whitespace-nowrap transition inline-flex items-center space-x-2 cursor-pointer active:scale-95">
+           <i class="fa-solid fa-phone text-rose-600 text-xs animate-bounce"></i>
+           <span>Ứng tuyển ngay</span>
+         </a>
+
+         <!-- NÚT GỠ TIN DÀNH CHO QUẢN TRỊ VIÊN -->
+         ${isManager ? `
+           <button onclick="removeUrgentNotice('${n.id}')" 
+                   class="w-9 h-9 rounded-xl bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition" 
+                   title="Gỡ thông báo này">
+             <i class="fa-solid fa-xmark text-sm"></i>
+           </button>
+         ` : ""}
+       </div>
+     `;
+     container.appendChild(card);
+   });
+ }
+
+ // Hàm gỡ thông báo khẩn cấp dành cho quản lý
+ async function removeUrgentNotice(noticeId) {
+   if (!confirm("Bạn có chắc chắn muốn gỡ thông báo tuyển gấp này?")) return;
+
+   state.urgentNotices = (state.urgentNotices || []).filter(n => n.id !== noticeId);
+   renderUrgentNotices();
+   showToast("Đã gỡ tin", "Đã xóa thông báo tuyển gấp!", "success");
+
+   try {
+     if (typeof google !== "undefined" && google.script && google.script.run) {
+       google.script.run.deleteUrgentNotice(noticeId);
+     } else {
+       fetch(SCRIPT_URL, {
+         method: "POST",
+         body: JSON.stringify({ action: "deleteUrgentNotice", noticeId: noticeId })
+       });
+     }
+   } catch (e) {
+     console.warn("Lỗi xóa tin:", e);
+   }
+ }
+
+    // Hàm gỡ bỏ thông báo tuyển khẩn cấp dành cho quản lý
+    async function removeUrgentNotice(noticeId) {
+      if (!confirm("Bạn có chắc chắn muốn gỡ thông báo tuyển gấp này?")) return;
+
+      state.urgentNotices = (state.urgentNotices || []).filter(n => n.id !== noticeId);
+      renderUrgentNotices();
+      showToast("Đã gỡ tin", "Đã xóa thông báo tuyển gấp khỏi đầu trang!", "success");
+
+      try {
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          google.script.run.deleteUrgentNotice(noticeId);
+        } else {
+          fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "deleteUrgentNotice", noticeId: noticeId })
+          });
+        }
+      } catch (e) {
+        console.warn("Lỗi đồng bộ xóa tin khẩn cấp:", e);
+      }
     }
 
     // ---------------- PHẦN TRÊN: CHƯƠNG TRÌNH ĐÃ CHỐT (BẤM VÀO MỞ TRỰC TIẾP CHƯƠNG TRÌNH) ----------------
@@ -1239,6 +1487,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       }
     }
     // ---------------- CHẾ ĐỘ 2: HIỂN THỊ 1 THÁNG (TỐI ƯU GIAO DIỆN ĐIỆN THOẠI) ----------------
+    // ---------------- CHẾ ĐỘ 2: HIỂN THỊ 1 THÁNG (TỰ ĐỘNG TÍNH CA & PHÂN 3 MÀU Ô NGÀY) ----------------
     function renderCalendarMonth() {
       const grid = document.getElementById("calendarGrid");
       grid.className = "w-full select-none";
@@ -1249,15 +1498,13 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
       const viewDate = new Date(today.getFullYear(), today.getMonth() + state.monthOffset, 1);
       const year = viewDate.getFullYear();
-      const month = viewDate.getMonth(); // 0 -> 11
+      const month = viewDate.getMonth();
 
-      // Cập nhật tiêu đề THÁNG MM / YYYY
       const labelEl = document.getElementById("currentCalendarLabel");
       if (labelEl) {
         labelEl.innerHTML = `<span class="text-blue-700 font-black uppercase text-xs sm:text-sm tracking-wider">Tháng ${month + 1} / ${year}</span>`;
       }
 
-      // Xác định ngày 1 rơi vào thứ mấy (T2 = 0, ..., CN = 6)
       const firstDayOfMonth = new Date(year, month, 1);
       const startDayIndex = (firstDayOfMonth.getDay() + 6) % 7; 
       const totalDaysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1265,7 +1512,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       const monthWrapper = document.createElement("div");
       monthWrapper.className = "w-full space-y-1";
 
-      // 1. Hàng thứ trong tuần (T2 -> CN, T7 xanh, CN đỏ)
       const headerRow = document.createElement("div");
       headerRow.className = "grid grid-cols-7 gap-1 text-center text-[11px] sm:text-xs font-bold py-1 text-slate-500 uppercase";
       headerRow.innerHTML = `
@@ -1279,18 +1525,15 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       `;
       monthWrapper.appendChild(headerRow);
 
-      // 2. Lưới 7 cột co giãn theo màn hình điện thoại
       const daysGrid = document.createElement("div");
       daysGrid.className = "grid grid-cols-7 gap-1 sm:gap-1.5";
 
-      // Ô xám nhạt cho các ngày trống trước ngày mùng 1
       for (let i = 0; i < startDayIndex; i++) {
         const emptyCell = document.createElement("div");
         emptyCell.className = "bg-slate-100/60 rounded-xl min-h-[56px] sm:min-h-[70px]";
         daysGrid.appendChild(emptyCell);
       }
 
-      // Render từng ngày trong tháng
       for (let day = 1; day <= totalDaysInMonth; day++) {
         const d = new Date(year, month, day);
         d.setHours(0, 0, 0, 0);
@@ -1299,45 +1542,94 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         const isPast = d.getTime() < today.getTime();
         const isToday = d.getTime() === today.getTime();
 
-        // Tính ngày âm lịch chuẩn
         const lunar = (typeof getVietnameseLunarDate === 'function') 
           ? getVietnameseLunarDate(d) 
           : { day: ((day + 14) % 30) + 1, month: month + 1 };
         const lunarText = (lunar.day === 1 || lunar.day === 15) ? `${lunar.day}/${lunar.month}` : `${lunar.day}`;
 
-        // Quét tất cả chương trình và ca làm diễn ra trong ngày
         const progs = state.programs.filter(p => p.dateStr === dateStr);
-        let totalNeeded = 0;
-        let totalRegistered = 0;
-        let hasDayShift = false;
-        let hasMorningShift = false;
-        let hasAfternoonShift = false;
-        let hasEveningShift = false;
+        let needDay = 0, needMorn = 0, needAft = 0, needEve = 0, totalNeeded = 0;
+        let hasDayShift = false, hasMorningShift = false, hasAfternoonShift = false, hasEveningShift = false;
 
         progs.forEach(p => {
           const qDay = Number(p.quotaDay || 0);
-          const qMorn = Number(p.quotaMorning || 0);
-          const qAft = Number(p.quotaAfternoon || 0);
-          const qEve = Number(p.quotaEvening || 0);
-          totalNeeded += Number(p.totalNeeded || (qDay + qMorn + qAft));
-          totalRegistered += (p.registrations || []).length;
+          const qM = Number(p.quotaMorning || 0);
+          const qA = Number(p.quotaAfternoon || 0);
+          const qE = Number(p.quotaEvening || 0);
+          needDay += qDay;
+          needMorn += qM;
+          needAft += qA;
+          needEve += qE;
+          totalNeeded += Number(p.totalNeeded || (qDay + qM + qA));
 
           if (qDay > 0) hasDayShift = true;
-          if (qMorn > 0) hasMorningShift = true;
-          if (qAft > 0) hasAfternoonShift = true;
-          if (qEve > 0 || p.hasEvening) hasEveningShift = true;
+          if (qM > 0) hasMorningShift = true;
+          if (qA > 0) hasAfternoonShift = true;
+          if (qE > 0 || p.hasEvening) hasEveningShift = true;
         });
 
-        const hasPrograms = progs.length > 0;
-        const isShortage = totalRegistered < totalNeeded;
+        // Tổng ca cần theo logic: Cả ngày cần cả Sáng và Chiều
+        const totalNeedMorning = needDay + needMorn;
+        const totalNeedAfternoon = needDay + needAft;
+        const totalNeedEvening = needEve;
 
-        // Quy định màu sắc viền, nền và trạng thái
+        // Tập hợp tất cả CTV đăng ký trong ngày
+        const dayRegsMap = new Map();
+        ((state.dayRegistrations && state.dayRegistrations[dateStr]) || []).forEach(r => {
+          const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+          if (ph) dayRegsMap.set(ph, r);
+        });
+        progs.forEach(p => {
+          (p.registrations || []).forEach(r => {
+            const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+            if (ph && !dayRegsMap.has(ph)) {
+              dayRegsMap.set(ph, {
+                user: r.user,
+                shiftType: r.shiftType || "Cả ngày",
+                eveningShift: r.eveningShift || "Không",
+                assignedProgramId: p.id
+              });
+            }
+          });
+        });
+
+        const allDayCTV = Array.from(dayRegsMap.values());
+        let regMorn = 0, regAft = 0, regEve = 0;
+        allDayCTV.forEach(r => {
+          const s = r.shiftType || "Cả ngày";
+          if (s === "Cả ngày") {
+            regMorn++;
+            regAft++;
+          } else if (s === "Buổi sáng") {
+            regMorn++;
+          } else if (s === "Buổi chiều") {
+            regAft++;
+          } else if (s === "Buổi tối") {
+            regEve++;
+          }
+          if (r.eveningShift === "Có") regEve++;
+        });
+
+        const totalRegistered = allDayCTV.length;
+        const hasPrograms = progs.length > 0;
+
+        // 1. Kiểm tra thiếu người (theo từng ca hoặc tổng số)
+        const isShortage = (totalNeedMorning > 0 && regMorn < totalNeedMorning) ||
+                           (totalNeedAfternoon > 0 && regAft < totalNeedAfternoon) ||
+                           (totalNeedEvening > 0 && regEve < totalNeedEvening) ||
+                           (totalRegistered < totalNeeded);
+
+        // 2. Kiểm tra đã phân bổ đủ vào từng trường chưa
+        const isFullyAssigned = hasPrograms && progs.every(p => {
+          const quota = Number(p.totalNeeded || 0);
+          return (p.registrations || []).length >= quota;
+        });
+
         let cardStyle = "";
         let numberColor = "text-slate-800";
         let statusBadgeHtml = "";
 
         if (isPast) {
-          // Ngày đã qua: Bôi màu xám nhạt, làm mờ nhẹ
           cardStyle = "bg-slate-100/90 border-slate-200 text-slate-400 opacity-60";
           numberColor = "text-slate-500";
           statusBadgeHtml = hasPrograms 
@@ -1345,22 +1637,24 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
             : `<span class="text-[9px] sm:text-[11px] font-semibold text-slate-400">Trống</span>`;
         } else if (hasPrograms) {
           if (isShortage) {
-            // Thiếu người: Viền đỏ, nền hồng nhạt
+            // Thiếu người: Màu đỏ nhạt
             cardStyle = "bg-rose-50/60 border-2 border-rose-400 hover:border-rose-500";
             statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-rose-600 truncate">${totalNeeded} CTV</span>`;
+          } else if (!isFullyAssigned) {
+            // Đủ người nhưng chưa phân bổ xong vào các trường: Màu vàng nhạt
+            cardStyle = "bg-amber-50/70 border-2 border-amber-400 hover:border-amber-500";
+            statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-amber-700 truncate">${totalNeeded} CTV</span>`;
           } else {
-            // Đủ người: Viền xanh lá, nền xanh nhạt
+            // Đủ người và đã phân bổ xong: Màu xanh nhạt
             cardStyle = "bg-emerald-50/60 border-2 border-emerald-500 hover:border-emerald-600";
             statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-black text-emerald-700 truncate">${totalNeeded} CTV</span>`;
           }
         } else {
-          // Ngày trống: Viền xanh lá cây, nền trắng
+          // Ngày trống
           cardStyle = "bg-white border-2 border-emerald-400 hover:border-emerald-500";
           statusBadgeHtml = `<span class="text-[9px] sm:text-[11px] font-bold text-emerald-600">Trống</span>`;
         }
 
-        // Hàng 4 hạt màu cố định (Cả ngày - Sáng - Chiều - Tối)
-        // Dùng 'invisible' khi không có ca để giữ nguyên vị trí cố định
         const dotsHtml = `
           <div class="flex items-center justify-center gap-1 sm:gap-1.5 my-0.5 sm:my-1 h-2">
             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${hasDayShift ? 'bg-rose-500' : 'invisible'}" title="Cả ngày"></span>
@@ -1387,7 +1681,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         daysGrid.appendChild(cell);
       }
 
-      // Ô trống cuối tháng cho đủ hàng
       const totalCells = startDayIndex + totalDaysInMonth;
       const trailingCells = (7 - (totalCells % 7)) % 7;
       for (let i = 0; i < trailingCells; i++) {
@@ -1484,202 +1777,681 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       return phone === "0389975487" || role === "Quản trị" || role === "Điều hành";
     }
 
-    // ---------------- THÔNG TIN NGÀY: HIỂN THỊ CÁC THẺ CHƯƠNG TRÌNH GỌN & NÚT XÓA ----------------
-    // ---------------- THÔNG TIN NGÀY: DANH SÁCH CHƯƠNG TRÌNH TRƯỚC, THEO DÕI ĐIỀU CHUYỂN DƯỚI ----------------
+    // ================= HELPER ĐỔI MÀU TÊN THEO CA ĐĂNG KÝ =================
+    function getShiftTextColor(shiftType) {
+      if (shiftType === "Cả ngày") return "text-rose-600 font-extrabold";
+      if (shiftType === "Buổi sáng") return "text-amber-600 font-extrabold";
+      if (shiftType === "Buổi chiều") return "text-sky-600 font-extrabold";
+      return "text-slate-800 font-bold";
+    }
+
+    // Helper: Kiểm tra trường có nhận ca nhân sự đã đăng ký không
+    function isProgramCompatibleWithShift(userShift, targetProg) {
+      if (!targetProg) return false;
+      const qDay = Number(targetProg.quotaDay || 0);
+      const qMorn = Number(targetProg.quotaMorning || 0);
+      const qAft = Number(targetProg.quotaAfternoon || 0);
+
+      if (userShift === "Cả ngày") {
+        return (qDay > 0) || (qMorn > 0 && qAft > 0);
+      }
+      if (userShift === "Buổi sáng") {
+        return (qMorn > 0) || (qDay > 0);
+      }
+      if (userShift === "Buổi chiều") {
+        return (qAft > 0) || (qDay > 0);
+      }
+      return false;
+    }
+
+    // ================= KHỞI TẠO BỘ NHỚ NHÁP (DRAFT) VÀ LỊCH SỬ UNDO/REDO =================
+    if (!window.dispatchDrafts) window.dispatchDrafts = {};
+    if (!window.dispatchHistory) window.dispatchHistory = {};
+    if (!window.dispatchHistoryIndex) window.dispatchHistoryIndex = {};
+    if (!window.dispatchBaseline) window.dispatchBaseline = {};
+
+    function initDayDraftState(dateStr) {
+      if (!window.dispatchDrafts[dateStr]) {
+        const dayCTV = JSON.parse(JSON.stringify((state.dayRegistrations && state.dayRegistrations[dateStr]) || []));
+        const progs = JSON.parse(JSON.stringify(state.programs.filter(p => p.dateStr === dateStr)));
+
+        progs.forEach(p => {
+          (p.registrations || []).forEach(r => {
+            const rPhone = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+            const exists = dayCTV.some(dr => {
+              const dp = String(dr.user.phone || dr.user.sdt || "").replace(/\D/g, "");
+              return dp === rPhone;
+            });
+            if (!exists) {
+              dayCTV.push({
+                user: r.user,
+                shiftType: r.shiftType || "Cả ngày",
+                eveningShift: r.eveningShift || "Không",
+                registeredAt: r.registeredAt || Date.now(),
+                assignedProgramId: p.id
+              });
+            }
+          });
+        });
+
+        window.dispatchDrafts[dateStr] = {
+          dayRegistrations: dayCTV,
+          programs: progs,
+          isDirty: false
+        };
+
+        window.dispatchBaseline[dateStr] = JSON.parse(JSON.stringify(window.dispatchDrafts[dateStr]));
+        window.dispatchHistory[dateStr] = [JSON.parse(JSON.stringify(window.dispatchDrafts[dateStr]))];
+        window.dispatchHistoryIndex[dateStr] = 0;
+      }
+      updateUndoRedoButtons(dateStr);
+    }
+
+    function pushDispatchHistory(dateStr) {
+      const hist = window.dispatchHistory[dateStr] || [];
+      const idx = window.dispatchHistoryIndex[dateStr] || 0;
+      window.dispatchHistory[dateStr] = hist.slice(0, idx + 1);
+      window.dispatchHistory[dateStr].push(JSON.parse(JSON.stringify(window.dispatchDrafts[dateStr])));
+      window.dispatchHistoryIndex[dateStr] = window.dispatchHistory[dateStr].length - 1;
+      window.dispatchDrafts[dateStr].isDirty = true;
+      updateUndoRedoButtons(dateStr);
+    }
+
+    function updateUndoRedoButtons(dateStr) {
+      const idx = window.dispatchHistoryIndex[dateStr] || 0;
+      const hist = window.dispatchHistory[dateStr] || [];
+      const btnUndo = document.getElementById("btnUndoDispatch");
+      const btnRedo = document.getElementById("btnRedoDispatch");
+      const badge = document.getElementById("unsavedChangesBadge");
+
+      if (btnUndo) btnUndo.disabled = (idx <= 0);
+      if (btnRedo) btnRedo.disabled = (idx >= hist.length - 1);
+      if (badge && window.dispatchDrafts[dateStr]) {
+        badge.classList.toggle("hidden", !window.dispatchDrafts[dateStr].isDirty);
+      }
+    }
+
+    function undoDispatch() {
+      const dateStr = state.activeDayStr;
+      if (!dateStr || !window.dispatchHistoryIndex[dateStr] || window.dispatchHistoryIndex[dateStr] <= 0) return;
+      window.dispatchHistoryIndex[dateStr]--;
+      const snapshot = window.dispatchHistory[dateStr][window.dispatchHistoryIndex[dateStr]];
+      window.dispatchDrafts[dateStr] = JSON.parse(JSON.stringify(snapshot));
+      window.dispatchDrafts[dateStr].isDirty = true;
+      updateUndoRedoButtons(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    function redoDispatch() {
+      const dateStr = state.activeDayStr;
+      if (!dateStr || window.dispatchHistoryIndex[dateStr] >= (window.dispatchHistory[dateStr].length - 1)) return;
+      window.dispatchHistoryIndex[dateStr]++;
+      const snapshot = window.dispatchHistory[dateStr][window.dispatchHistoryIndex[dateStr]];
+      window.dispatchDrafts[dateStr] = JSON.parse(JSON.stringify(snapshot));
+      window.dispatchDrafts[dateStr].isDirty = true;
+      updateUndoRedoButtons(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    // =========================================================================
+    // 1. RENDER GIAO DIỆN THÔNG TIN NGÀY (CHUẨN ẢNH 2 + KHUNG CHỌN CA ẢNH 3)
+    // =========================================================================
     function renderDayPrograms(dateStr) {
       const container = document.getElementById("dayProgramsList");
       container.innerHTML = "";
-      const progs = state.programs.filter(p => p.dateStr === dateStr);
+      state.activeDayStr = dateStr;
 
-      // 1. HIỂN THỊ DANH SÁCH CÁC CHƯƠNG TRÌNH TRONG NGÀY (NẰM TRÊN)
-      if (progs.length === 0) {
-        const emptyBox = document.createElement("div");
-        emptyBox.className = "text-center py-14 bg-white rounded-3xl border border-slate-200 p-6 space-y-3";
-        emptyBox.innerHTML = `
-          <div class="w-16 h-16 bg-slate-50 text-slate-300 rounded-2xl flex items-center justify-center mx-auto text-3xl">
-            <i class="fa-regular fa-calendar-xmark"></i>
-          </div>
-          <div>
-            <h4 class="font-bold text-slate-700 text-sm">Chưa có sự kiện nào trong ngày này</h4>
-            <p class="text-xs text-slate-400 mt-1">Bấm nút bên dưới để tạo chương trình mới</p>
-          </div>
-          <div class="pt-2">
-            <button onclick="openCreateProgramModal('${dateStr}')" 
-                    class="px-5 py-2.5 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow-md inline-flex items-center space-x-2 transition">
-              <i class="fa-solid fa-plus"></i>
-              <span>Tạo chương trình cho ngày này</span>
+      const progs = state.programs.filter(p => p.dateStr === dateStr);
+      const isManager = checkIsManager();
+
+      const btnDispatch = document.getElementById("btnOpenDispatch");
+      if (btnDispatch) btnDispatch.classList.toggle("hidden", !isManager);
+
+      if (!state.dayRegistrations) state.dayRegistrations = {};
+      if (!state.dayRegistrations[dateStr]) state.dayRegistrations[dateStr] = [];
+
+      const dayCTVList = state.dayRegistrations[dateStr] || [];
+      const myPhone = state.currentUser ? String(state.currentUser.sdt || state.currentUser.phone || "").replace(/\D/g, "") : "";
+      const myDayReg = dayCTVList.find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === myPhone || (myPhone.length >= 9 && ph.endsWith(myPhone.slice(-9)));
+      });
+
+      // --- KHUNG ĐĂNG KÝ CA NGÀY (CHUẨN ẢNH 3: BỎ CA TỐI, THÊM DROPDOWN TỈNH/TP) ---
+      let regBoxHtml = "";
+      if (myDayReg) {
+        const assignedProg = progs.find(p => p.id === myDayReg.assignedProgramId);
+        regBoxHtml = `
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <h4 class="font-black text-sm text-emerald-950 uppercase">BẠN ĐÃ ĐĂNG KÝ LÀM VIỆC NGÀY NÀY</h4>
+              </div>
+              <p class="text-xs text-emerald-900 font-bold">
+                Ca đăng ký: <span class="${getShiftTextColor(myDayReg.shiftType)}">${myDayReg.shiftType}</span> 
+                | Khu vực: <span class="text-aba-blue font-extrabold">${myDayReg.province || 'Hà Nội'}</span>
+              </p>
+              <p class="text-xs text-slate-600">
+                Tình trạng: ${assignedProg ? `<strong class="text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-300">Đã xếp vào: ${assignedProg.schoolName} (${assignedProg.arrivalTime})</strong>` : '<i class="text-amber-700 font-bold">Đang chờ Ban điều hành xếp trường</i>'}
+              </p>
+            </div>
+            <button onclick="submitWithdrawDayRegistration('${dateStr}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow transition whitespace-nowrap">
+              Xin rút lịch ngày
             </button>
           </div>
         `;
-        container.appendChild(emptyBox);
+      } else {
+        regBoxHtml = `
+          <div class="bg-indigo-50/50 border border-indigo-100 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-black text-slate-700 mr-1">Chọn ca:</span>
+              
+              <!-- Checkbox Cả ngày -->
+              <label class="flex items-center space-x-1.5 bg-white border border-slate-300 px-3 py-1.5 rounded-xl font-bold cursor-pointer select-none">
+                <input type="checkbox" id="regShift_day" onchange="handleDayShiftToggle('day')" class="accent-indigo-600 w-4 h-4 rounded">
+                <span class="text-rose-700 font-extrabold">Cả ngày</span>
+              </label>
+
+              <!-- Checkbox Buổi sáng -->
+              <label class="flex items-center space-x-1.5 bg-white border border-slate-300 px-3 py-1.5 rounded-xl font-bold cursor-pointer select-none">
+                <input type="checkbox" id="regShift_morning" onchange="handleDayShiftToggle('morning')" class="accent-indigo-600 w-4 h-4 rounded">
+                <span class="text-amber-700 font-extrabold">Buổi sáng</span>
+              </label>
+
+              <!-- Checkbox Buổi chiều -->
+              <label class="flex items-center space-x-1.5 bg-white border border-slate-300 px-3 py-1.5 rounded-xl font-bold cursor-pointer select-none">
+                <input type="checkbox" id="regShift_afternoon" onchange="handleDayShiftToggle('afternoon')" class="accent-indigo-600 w-4 h-4 rounded">
+                <span class="text-sky-700 font-extrabold">Buổi chiều</span>
+              </label>
+
+              <!-- Dropdown Tỉnh/TP -->
+              <div class="flex items-center space-x-1.5 ml-1 sm:ml-2">
+                <span class="font-bold text-slate-700 text-xs">Khu vực:</span>
+                <select id="regDayProvince" class="bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+                  <option value="Hà Nội" selected>Hà Nội</option>
+                  <option value="Phú Thọ">Phú Thọ</option>
+                  <option value="Ninh Bình">Ninh Bình</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Nút bấm mở cửa sổ xác nhận hiện đại -->
+            <button onclick="requestUserDayRegistration('${dateStr}')" 
+                    class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition whitespace-nowrap">
+              Đăng ký lịch
+            </button>
+          </div>
+        `;
+      }
+
+      // --- DANH SÁCH CÁC TRƯỜNG TRONG NGÀY (CHUẨN ẢNH 2) ---
+      let progsHtml = "";
+      if (progs.length === 0) {
+        progsHtml = `
+          <div class="text-center py-14 bg-white rounded-3xl border border-slate-200 p-6 space-y-3">
+            <div class="w-14 h-14 bg-slate-50 text-slate-300 rounded-2xl flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-regular fa-calendar-xmark"></i>
+            </div>
+            <h4 class="font-bold text-slate-700 text-sm">Chưa có sự kiện nào trong ngày này</h4>
+          </div>
+        `;
       } else {
         progs.forEach(p => {
           const regs = p.registrations || [];
-          const isRegistered = state.currentUser && regs.some(r => {
-            const rPhone = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
-            const myPhone = String(state.currentUser.sdt || state.currentUser.phone || "").replace(/\D/g, "");
-            return rPhone === myPhone;
-          });
-          
-          const quotaDay = Number(p.quotaDay || 0);
-          const quotaMorning = Number(p.quotaMorning || 0);
-          const quotaAfternoon = Number(p.quotaAfternoon || 0);
-          const totalNeeded = Number(p.totalNeeded || (quotaDay + quotaMorning + quotaAfternoon));
+          const totalNeeded = Number(p.totalNeeded || 0);
           const regCount = regs.length;
           const isFull = regCount >= totalNeeded && totalNeeded > 0;
 
-          const card = document.createElement("div");
-          card.className = "bg-white border-2 border-slate-200 hover:border-aba-blue rounded-3xl p-4 sm:p-5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group";
-          card.onclick = () => openProgramDetail(p.id);
-
-          card.innerHTML = `
-            <div class="space-y-1.5 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-black text-aba-blue bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-200">${p.formattedDate}</span>
-                <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock mr-1"></i>Có mặt: ${p.arrivalTime}</span>
-                ${p.hasEvening ? '<span class="text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg">🌙 Có ca tối</span>' : ''}
-                ${isRegistered ? '<span class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded-lg">✓ Bạn đã đăng ký</span>' : ''}
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-aba-blue transition leading-snug">${p.schoolName}</h3>
-              <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-rose-500 mr-1.5"></i>${p.location}</p>
-              <!-- CHI TIẾT SỐ LƯỢNG TUYỂN TỪNG CA -->
-              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 text-xs">
-                <span class="text-slate-400 text-[11px] font-semibold mr-0.5">Chỉ tiêu tuyển:</span>
-                ${Number(p.quotaDay) > 0 ? `
-                  <span class="inline-flex items-center space-x-1 bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-lg font-bold text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                    <span>Cả ngày: ${p.quotaDay} CTV</span>
-                  </span>` : ''}
-                ${Number(p.quotaMorning) > 0 ? `
-                  <span class="inline-flex items-center space-x-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg font-bold text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span>Sáng: ${p.quotaMorning} CTV</span>
-                  </span>` : ''}
-                ${Number(p.quotaAfternoon) > 0 ? `
-                  <span class="inline-flex items-center space-x-1 bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-lg font-bold text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-                    <span>Chiều: ${p.quotaAfternoon} CTV</span>
-                  </span>` : ''}
-                ${Number(p.quotaEvening) > 0 ? `
-                  <span class="inline-flex items-center space-x-1 bg-slate-100 text-slate-800 border border-slate-300 px-2 py-0.5 rounded-lg font-bold text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span>
-                    <span>Tối: ${p.quotaEvening} CTV</span>
-                  </span>` : ''}
-                ${(!p.quotaDay && !p.quotaMorning && !p.quotaAfternoon && !p.quotaEvening) ? `
-                  <span class="text-slate-500 text-[11px] font-bold">Tổng cần: ${totalNeeded} CTV</span>` : ''}
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-              <div class="text-left sm:text-right mr-1">
-                <span class="block text-[11px] font-bold ${isFull ? 'text-emerald-600' : 'text-rose-600'}">
-                  ${isFull ? 'Đủ chỉ tiêu' : `Thiếu ${Math.max(0, totalNeeded - regCount)} CTV`}
-                </span>
-                <span class="text-xs font-extrabold text-slate-700">Đã ĐK: ${regCount}/${totalNeeded}</span>
+          progsHtml += `
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-black text-aba-blue bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-200">${p.formattedDate}</span>
+                  <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock mr-1"></i>Có mặt: ${p.arrivalTime}</span>
+                  ${p.hasEvening ? '<span class="text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg">🌙 Có ca tối</span>' : ''}
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${p.schoolName}</h3>
+                <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-rose-500 mr-1.5"></i>${p.location}</p>
+                
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+                  <span class="text-slate-400 text-[11px] font-semibold mr-0.5">Chỉ tiêu tuyển:</span>
+                  ${Number(p.quotaDay) > 0 ? `<span class="inline-flex items-center space-x-1 bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-lg font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>Cả ngày: ${p.quotaDay} CTV</span></span>` : ''}
+                  ${Number(p.quotaMorning) > 0 ? `<span class="inline-flex items-center space-x-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Sáng: ${p.quotaMorning} CTV</span></span>` : ''}
+                  ${Number(p.quotaAfternoon) > 0 ? `<span class="inline-flex items-center space-x-1 bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-lg font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span><span>Chiều: ${p.quotaAfternoon} CTV</span></span>` : ''}
+                  ${Number(p.quotaEvening) > 0 ? `<span class="inline-flex items-center space-x-1 bg-slate-100 text-slate-800 border border-slate-300 px-2 py-0.5 rounded-lg font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span><span>Tối: ${p.quotaEvening} CTV</span></span>` : ''}
+                </div>
               </div>
 
-              <!-- NÚT SỬA & XÓA CHO QUẢN TRỊ VÀ ĐIỀU HÀNH -->
-              ${checkIsManager() ? `
-                <button onclick="event.stopPropagation(); openEditProgramModal('${p.id}')" 
-                        class="px-2.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-600 rounded-xl text-xs font-bold border border-amber-200 transition" 
-                        title="Sửa thông tin chương trình">
-                  <i class="fa-regular fa-pen-to-square text-sm"></i>
+              <div class="flex items-center justify-between sm:justify-end gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                <div class="text-left sm:text-right mr-1">
+                  <span class="block text-[11px] font-bold ${isFull ? 'text-emerald-600' : 'text-rose-600'}">
+                    ${isFull ? 'Đủ chỉ tiêu' : `Thiếu ${Math.max(0, totalNeeded - regCount)} CTV`}
+                  </span>
+                  <span class="text-xs font-extrabold text-slate-700">Đã ĐK: ${regCount}/${totalNeeded}</span>
+                </div>
+
+                ${isManager ? `
+                  <button onclick="event.stopPropagation(); openEditProgramModal('${p.id}')" class="px-2.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-600 rounded-xl text-xs font-bold border border-amber-200 transition" title="Sửa">
+                    <i class="fa-regular fa-pen-to-square text-sm"></i>
+                  </button>
+                  <button onclick="event.stopPropagation(); confirmDeleteProgram('${p.id}', '${p.schoolName}')" class="px-2.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold border border-rose-200 transition" title="Xóa">
+                    <i class="fa-regular fa-trash-can text-sm"></i>
+                  </button>
+                ` : ''}
+
+                <button onclick="openProgramDetail('${p.id}')" class="px-3.5 py-2 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow-xs flex items-center space-x-1 transition whitespace-nowrap">
+                  <span>Đăng ký ca</span>
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
-                <button onclick="event.stopPropagation(); confirmDeleteProgram('${p.id}', '${p.schoolName}')" 
-                        class="px-2.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold border border-rose-200 transition" 
-                        title="Xóa chương trình & file Drive">
-                  <i class="fa-regular fa-trash-can text-sm"></i>
-                </button>
-              ` : ''}
-
-              <button onclick="openProgramDetail('${p.id}')" class="px-3.5 py-2 bg-aba-blue hover:bg-aba-dark text-white text-xs font-bold rounded-xl shadow-xs flex items-center space-x-1 transition whitespace-nowrap">
-                <span>Đăng ký ca</span>
-                <i class="fa-solid fa-chevron-right text-[10px]"></i>
-              </button>
+              </div>
             </div>
           `;
-          container.appendChild(card);
         });
       }
 
-      // 2. BẢNG THEO DÕI ĐỀ NGHỊ ĐIỀU CHUYỂN (ĐƯỢC ĐƯA XUỐNG DƯỚI CÙNG DANH SÁCH CHƯƠNG TRÌNH)
-      if (typeof checkIsManager === 'function' && checkIsManager()) {
-        const pendingOrRejectedRequests = (state.transferRequests || []).filter(tr => 
-          tr.dateStr === dateStr && (tr.status === "PENDING" || tr.status === "REJECTED")
-        );
-
-        if (pendingOrRejectedRequests.length > 0) {
-          const transferSection = document.createElement("div");
-          transferSection.className = "bg-white border-2 border-indigo-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3 mt-5";
-          
-          let tableRows = pendingOrRejectedRequests.map((tr, idx) => {
-            const isPending = tr.status === "PENDING";
-            const statusBadge = isPending 
-              ? `<span class="bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-full font-bold text-[10px] animate-pulse">Chưa xác nhận</span>`
-              : `<span class="bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded-full font-bold text-[10px]">Từ chối</span>`;
-
-            return `
-              <tr class="border-b border-slate-100 text-xs hover:bg-slate-50 transition">
-                <td class="p-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                <td class="p-2.5 font-bold text-slate-900">${tr.userName}</td>
-                <td class="p-2.5 font-mono text-slate-600">${tr.userPhone}</td>
-                <td class="p-2.5 text-center"><span class="bg-slate-100 px-2 py-0.5 rounded font-bold text-[11px]">${tr.shiftType}</span></td>
-                <td class="p-2.5 text-center">${tr.eveningShift === "Có" ? "🌙 Có" : "-"}</td>
-                <td class="p-2.5 text-center font-bold text-indigo-600">${tr.score || 80}đ</td>
-                <td class="p-2.5">${tr.major || "HDV"}</td>
-                <!-- Chương trình ban đầu: Thẻ vàng -->
-                <td class="p-2.5">
-                  <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-xl font-bold text-[11px]">
-                    ${tr.fromSchoolName}
-                  </span>
-                </td>
-                <!-- Chương trình mới: Thẻ xanh -->
-                <td class="p-2.5">
-                  <span class="inline-block bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-1 rounded-xl font-bold text-[11px]">
-                    ${tr.toSchoolName}
-                  </span>
-                </td>
-                <td class="p-2.5 text-center">${statusBadge}</td>
-              </tr>
-            `;
-          }).join('');
-
-          transferSection.innerHTML = `
-            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div class="flex items-center space-x-2">
-                <span class="w-3 h-3 rounded-full bg-indigo-600 animate-ping"></span>
-                <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-tight">Theo dõi đề nghị điều chuyển nhân sự</h4>
+      // --- BẢNG THEO DÕI ĐỀ NGHỊ ĐIỀU CHUYỂN DƯỚI CÙNG (CHUẨN ẢNH 2) ---
+      let transferTableHtml = "";
+      if (isManager) {
+        const requests = (state.transferRequests || []).filter(tr => tr.dateStr === dateStr);
+        if (requests.length > 0) {
+          transferTableHtml = `
+            <div class="bg-white border-2 border-indigo-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3 mt-4">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <h4 class="font-extrabold text-xs sm:text-sm text-slate-900 uppercase">THEO DÕI ĐỀ NGHỊ ĐIỀU CHUYỂN NHÂN SỰ</h4>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200">
+                  ${requests.filter(r => r.status === 'PENDING').length} nhân sự chưa hoàn tất
+                </span>
               </div>
-              <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200">
-                ${pendingOrRejectedRequests.length} nhân sự chưa hoàn tất
-              </span>
-            </div>
-
-            <div class="overflow-x-auto border border-slate-200 rounded-2xl custom-scrollbar">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-slate-100 text-slate-600 font-bold border-b">
-                    <th class="p-2.5 text-center w-8">STT</th>
-                    <th class="p-2.5">Họ và tên</th>
-                    <th class="p-2.5">SĐT</th>
-                    <th class="p-2.5 text-center">Buổi</th>
-                    <th class="p-2.5 text-center">Ca tối</th>
-                    <th class="p-2.5 text-center">Điểm</th>
-                    <th class="p-2.5">Nghiệp vụ</th>
-                    <th class="p-2.5">Chương trình ban đầu</th>
-                    <th class="p-2.5">Chương trình mới</th>
-                    <th class="p-2.5 text-center">Tình trạng</th>
-                  </tr>
-                </thead>
-                <tbody>${tableRows}</tbody>
-              </table>
+              <div class="overflow-x-auto border border-slate-200 rounded-2xl custom-scrollbar">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 font-bold border-b">
+                      <th class="p-2.5 text-center w-8">STT</th>
+                      <th class="p-2.5">Họ và tên</th>
+                      <th class="p-2.5">SĐT</th>
+                      <th class="p-2.5 text-center">Buổi</th>
+                      <th class="p-2.5 text-center">Ca tối</th>
+                      <th class="p-2.5 text-center">Điểm</th>
+                      <th class="p-2.5">Nghiệp vụ</th>
+                      <th class="p-2.5">Chương trình ban đầu</th>
+                      <th class="p-2.5">Chương trình mới</th>
+                      <th class="p-2.5 text-center">Tình trạng</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${requests.map((tr, idx) => `
+                      <tr class="border-b border-slate-100 text-xs hover:bg-slate-50 transition">
+                        <td class="p-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
+                        <td class="p-2.5 font-bold text-slate-900">${tr.userName}</td>
+                        <td class="p-2.5 font-mono text-slate-600 whitespace-nowrap">
+  <span>${tr.userPhone}</span>
+  <a href="tel:${tr.userPhone}" 
+     onclick="event.stopPropagation()" 
+     class="inline-flex items-center justify-center w-6 h-6 ml-1.5 rounded-full bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 transition shadow-2xs" 
+     title="Gọi cho ${tr.userName}">
+    <i class="fa-solid fa-phone text-[10px]"></i>
+  </a>
+</td>
+                        <td class="p-2.5 text-center"><span class="bg-slate-100 px-2 py-0.5 rounded font-bold text-[11px]">${tr.shiftType}</span></td>
+                        <td class="p-2.5 text-center">${tr.eveningShift === "Có" ? "🌙 Có" : "-"}</td>
+                        <td class="p-2.5 text-center font-bold text-indigo-600">${tr.score ?? 0}đ</td>
+                        <td class="p-2.5">${tr.major || "HDV"}</td>
+                        <td class="p-2.5"><span class="bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-xl font-bold text-[11px]">${tr.fromSchoolName}</span></td>
+                        <td class="p-2.5"><span class="bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-1 rounded-xl font-bold text-[11px]">${tr.toSchoolName}</span></td>
+                        <td class="p-2.5 text-center">
+                          <span class="${tr.status === 'PENDING' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300'} border px-2 py-0.5 rounded-full font-bold text-[10px]">
+                            ${tr.status === 'PENDING' ? 'Chưa xác nhận' : 'Từ chối'}
+                          </span>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
             </div>
           `;
-          container.appendChild(transferSection);
+        }
+      }
+
+      container.innerHTML = regBoxHtml + progsHtml + transferTableHtml;
+    }
+
+    // ================= LOGIC CHỌN CA 2 CHIỀU ĐÚNG THEO YÊU CẦU =================
+    function handleDayShiftToggle(clickedType) {
+      const chkDay = document.getElementById("regShift_day");
+      const chkMorn = document.getElementById("regShift_morning");
+      const chkAft = document.getElementById("regShift_afternoon");
+      if (!chkDay || !chkMorn || !chkAft) return;
+
+      if (clickedType === 'day') {
+        // Tích Cả ngày -> Tự động tích cả Sáng và Chiều; Bỏ tích Cả ngày -> Bỏ cả hai
+        if (chkDay.checked) {
+          chkMorn.checked = true;
+          chkAft.checked = true;
+        } else {
+          chkMorn.checked = false;
+          chkAft.checked = false;
+        }
+      } else {
+        // Khi bấm Sáng hoặc Chiều: nếu cả 2 cùng được tích -> tự động tích Cả ngày
+        if (chkMorn.checked && chkAft.checked) {
+          chkDay.checked = true;
+        } else {
+          chkDay.checked = false;
         }
       }
     }
 
+    // =========================================================================
+    // 2. MỞ VÀ RENDER GIAO DIỆN PHÂN BỔ NHÂN SỰ TOÀN MÀN HÌNH (CHUẨN ẢNH 1)
+    // =========================================================================
+    function openDispatchManagementView() {
+      const dateStr = state.activeDayStr;
+      if (!dateStr) return;
+
+      const d = new Date(dateStr);
+      document.getElementById("dispatchViewTitle").innerText = `Lịch làm việc ngày ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} (Phân bổ nhân sự)`;
+      
+      initDayDraftState(dateStr);
+      renderDispatchContent(dateStr);
+
+      document.getElementById("dispatchManagementView").classList.remove("hidden");
+    }
+
+    function closeDispatchManagementView() {
+      document.getElementById("dispatchManagementView").classList.add("hidden");
+      if (state.activeDayStr) renderDayPrograms(state.activeDayStr);
+    }
+
+    function renderDispatchContent(dateStr) {
+      const container = document.getElementById("dispatchContentContainer");
+      if (!container) return;
+
+      const draft = window.dispatchDrafts[dateStr];
+      const progs = draft.programs;
+      const allDayCTV = draft.dayRegistrations;
+
+      // 1. NÚT LỌC TỈNH THÀNH
+      const provincesSet = new Set(["Hà Nội", "Phú Thọ", "Ninh Bình"]);
+      progs.forEach(p => { if (p.province) provincesSet.add(p.province); });
+      const provinceList = Array.from(provincesSet);
+
+      let filterHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-black text-slate-700 uppercase tracking-wider mr-1">
+              <i class="fa-solid fa-filter text-aba-blue mr-1"></i>NÚT LỌC:
+            </span>
+            <button onclick="setProvinceFilter('ALL')" 
+                    class="px-3.5 py-1.5 text-xs font-bold rounded-xl border transition ${state.selectedProvinceFilter === 'ALL' ? 'bg-aba-blue text-white border-aba-blue shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+              Tất cả (${progs.length})
+            </button>
+      `;
+      provinceList.forEach(prov => {
+        const count = progs.filter(p => (p.province || "Hà Nội") === prov).length;
+        filterHtml += `
+          <button onclick="setProvinceFilter('${prov}')" 
+                  class="px-3.5 py-1.5 text-xs font-bold rounded-xl border transition ${state.selectedProvinceFilter === prov ? 'bg-aba-blue text-white border-aba-blue shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            ${prov} (${count})
+          </button>
+        `;
+      });
+      filterHtml += `
+          </div>
+          <div class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200">
+            <i class="fa-solid fa-circle-info mr-1"></i>Kéo thả tự do giữa các trường và bảng trên. Hoàn tất hãy bấm <b>Lưu phân bổ</b>.
+          </div>
+        </div>
+      `;
+
+      // 2. BẢNG TRÊN: DANH SÁCH CTV CHƯA ĐƯỢC PHÂN (HỌ TÊN ĐỔI MÀU THEO CA ĐĂNG KÝ)
+      const unassignedList = allDayCTV.filter(r => !r.assignedProgramId);
+
+      let ctvRowsHtml = "";
+      if (unassignedList.length === 0) {
+        ctvRowsHtml = `
+          <tr>
+            <td colspan="9" class="p-8 text-center text-xs text-slate-400">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-lg mb-1 block"></i>
+              Tất cả cộng tác viên đã được phân bổ vào các trường!
+            </td>
+          </tr>
+        `;
+      } else {
+        unassignedList.forEach((r, idx) => {
+          const phone = r.user.phone || r.user.sdt || "";
+          const nameColorClass = getShiftTextColor(r.shiftType);
+
+          ctvRowsHtml += `
+            <tr draggable="true" 
+                ondragstart="handleDragStartGeneric(event, '${phone}', 'UNASSIGNED', null, null, '${r.shiftType}')"
+                ondragend="handleDragEndGeneric(event)"
+                class="border-b border-slate-100 text-xs hover:bg-indigo-50/70 transition cursor-grab active:cursor-grabbing select-none group">
+              <td class="p-2 text-center font-bold text-slate-400">${idx + 1}</td>
+              <td class="p-2 font-mono font-bold text-slate-700">${r.user.maCTV || ""}</td>
+              <td class="p-2 ${nameColorClass}">${r.user.hoTen || r.user.name || ""}</td>
+              <td class="p-2 font-mono text-slate-600">${phone}</td>
+              <td class="p-2 text-center"><span class="bg-slate-100 px-2 py-0.5 rounded font-bold text-[11px]">${r.shiftType}</span></td>
+              <td class="p-2 text-center">${r.eveningShift === "Có" ? "🌙 Có" : "-"}</td>
+              <td class="p-2 text-center font-bold text-indigo-600">${r.user.score ?? 0}đ</td>
+              <td class="p-2 text-slate-600">${r.user.major || "HDV"}</td>
+              <td class="p-2 text-center">
+                <div class="flex items-center justify-center space-x-1.5">
+                  <button onclick="openQuickAssignModal('${dateStr}', '${phone}', '${(r.user.hoTen || '').replace(/'/g, "\\'")}')" 
+                          class="w-6 h-6 inline-flex items-center justify-center bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white rounded-lg border border-indigo-200 transition" 
+                          title="Xếp nhanh vào trường">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
+                  </button>
+                  <button onclick="removeUnassignedCTV('${dateStr}', '${phone}', '${(r.user.hoTen || '').replace(/'/g, "\\'")}')" 
+                          class="w-6 h-6 inline-flex items-center justify-center bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg border border-rose-200 transition" 
+                          title="Xóa nhân sự khỏi ngày này">
+                    <i class="fa-regular fa-trash-can text-xs"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      const topCTVSection = `
+        <div id="unassignedDropzone" 
+             ondragover="handleGenericDragOver(event)" 
+             ondragleave="handleGenericDragLeave(event)" 
+             ondrop="handleDropToUnassigned(event, '${dateStr}')"
+             class="bg-white border-2 border-slate-300 rounded-3xl p-4 shadow-xs flex flex-col h-[32vh] min-h-[210px] max-h-[340px] overflow-hidden transition">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200 shrink-0">
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-aba-blue"></span>
+              <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wide">
+                DANH SÁCH CỘNG TÁC VIÊN CHƯA ĐƯỢC PHÂN (${unassignedList.length} NHÂN SỰ)
+              </h3>
+            </div>
+            <span class="text-[11px] text-slate-500 font-medium italic">
+              * Kéo dòng nhân sự thả vào ô trường bên dưới, hoặc kéo từ trường thả ngược lại đây để gỡ
+            </span>
+          </div>
+          
+          <div class="flex-1 overflow-y-auto custom-scrollbar mt-2 border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-slate-100 z-10 border-b border-slate-200 text-slate-700 font-bold">
+                <tr>
+                  <th class="p-2 text-center w-8">STT</th>
+                  <th class="p-2">Mã số</th>
+                  <th class="p-2">Họ và tên</th>
+                  <th class="p-2">SĐT</th>
+                  <th class="p-2 text-center">Buổi ĐK</th>
+                  <th class="p-2 text-center">Ca tối</th>
+                  <th class="p-2 text-center">Điểm</th>
+                  <th class="p-2">Nghiệp vụ</th>
+                  <th class="p-2 text-center w-20">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>${ctvRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // 3. DANH SÁCH CÁC TRƯỜNG: HIỆN QUÂN SỐ TỪNG CA, HỌ TÊN ĐỔI MÀU THEO CA
+      const filteredProgs = progs.filter(p => state.selectedProvinceFilter === 'ALL' || (p.province || 'Hà Nội') === state.selectedProvinceFilter);
+
+      let schoolsGridHtml = "";
+      filteredProgs.forEach((p) => {
+        const assignedRegs = p.registrations || [];
+        const quotaTotal = Number(p.totalNeeded || 0);
+        const currentCount = assignedRegs.length;
+        const isFull = currentCount >= quotaTotal && quotaTotal > 0;
+
+        let curDay = 0, curMorn = 0, curAft = 0, curEve = 0;
+        assignedRegs.forEach(r => {
+          if (r.shiftType === "Cả ngày") { curDay++; curMorn++; curAft++; }
+          else if (r.shiftType === "Buổi sáng") curMorn++;
+          else if (r.shiftType === "Buổi chiều") curAft++;
+          if (r.eveningShift === "Có" || r.shiftType === "Buổi tối") curEve++;
+        });
+
+        const shiftsInfoHtml = `
+          <div class="grid grid-cols-2 gap-1.5 py-1.5 bg-slate-50 rounded-xl px-2.5 my-1.5 border border-slate-200 text-[11px]">
+            <div class="flex items-center justify-between">
+              <span class="text-rose-700 font-bold">Cả ngày:</span>
+              <span class="font-extrabold ${curDay >= p.quotaDay ? 'text-emerald-700' : 'text-slate-800'}">${curDay}/${p.quotaDay || 0}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-amber-700 font-bold">Sáng:</span>
+              <span class="font-extrabold ${curMorn >= p.quotaMorning ? 'text-emerald-700' : 'text-slate-800'}">${curMorn}/${p.quotaMorning || 0}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sky-700 font-bold">Chiều:</span>
+              <span class="font-extrabold ${curAft >= p.quotaAfternoon ? 'text-emerald-700' : 'text-slate-800'}">${curAft}/${p.quotaAfternoon || 0}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-indigo-800 font-bold">Tối:</span>
+              <span class="font-extrabold ${curEve >= p.quotaEvening ? 'text-emerald-700' : 'text-slate-800'}">${curEve}/${p.quotaEvening || 0}</span>
+            </div>
+          </div>
+        `;
+
+        let personnelRows = "";
+        if (assignedRegs.length === 0) {
+          personnelRows = `
+            <tr>
+              <td colspan="5" class="p-4 text-center text-[11px] text-slate-400 italic">
+                Chưa có nhân sự trong trường này.
+              </td>
+            </tr>
+          `;
+        } else {
+          personnelRows = assignedRegs.map((r, sIdx) => {
+            const phone = r.user.phone || r.user.sdt || "";
+            const nameColorClass = getShiftTextColor(r.shiftType);
+
+            return `
+              <tr draggable="true" 
+                  ondragstart="handleDragStartGeneric(event, '${phone}', 'PROGRAM', '${p.id}', ${sIdx + 1}, '${r.shiftType}')"
+                  ondragend="handleDragEndGeneric(event)"
+                  class="border-b border-slate-100 text-xs hover:bg-indigo-50/70 transition cursor-grab active:cursor-grabbing select-none group">
+                <td class="p-1.5 text-center font-bold text-slate-400">${sIdx + 1}</td>
+                <td class="p-1.5 ${nameColorClass} truncate max-w-[120px]" title="${r.user.hoTen}">${r.user.hoTen || r.user.name}</td>
+                <td class="p-1.5 font-mono text-slate-600 text-[11px]">${phone}</td>
+                <td class="p-1.5 text-center font-bold text-indigo-600">${r.user.score ?? 0}đ</td>
+                <td class="p-1.5 text-center">
+                  <button onclick="unassignCTVInDraft('${dateStr}', '${p.id}', '${phone}')" 
+                          class="text-rose-500 hover:text-rose-700 w-5 h-5 rounded hover:bg-rose-50 transition inline-flex items-center justify-center" 
+                          title="Gỡ khỏi trường này">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        schoolsGridHtml += `
+          <div id="dropzone_${p.id}"
+               data-prog-id="${p.id}"
+               ondragover="handleGenericDragOver(event)"
+               ondragleave="handleGenericDragLeave(event)"
+               ondrop="handleDropToSchool(event, '${dateStr}', '${p.id}')"
+               class="school-drop-card bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-3xl p-4 shadow-xs flex flex-col transition-all duration-200">
+            
+            <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-slate-100">
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-sm text-slate-900 truncate leading-snug" title="${p.schoolName}">${p.schoolName}</h4>
+                <div class="flex items-center space-x-1.5 mt-0.5">
+                  <span class="inline-block bg-blue-50 text-aba-blue border border-blue-200 px-2 py-0.2 rounded-md font-bold text-[10px]">
+                    ${p.province || 'Hà Nội'}
+                  </span>
+                  <span class="text-[10px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${p.arrivalTime}</span>
+                </div>
+              </div>
+
+              <div class="text-right shrink-0">
+                <span class="inline-block px-2 py-0.5 rounded-lg text-xs font-black ${isFull ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${currentCount} / ${quotaTotal} CTV
+                </span>
+                <span class="block text-[9.5px] font-bold ${isFull ? 'text-emerald-600' : 'text-rose-600'} mt-0.5">
+                  ${isFull ? 'Đủ chỉ tiêu' : `Thiếu ${Math.max(0, quotaTotal - currentCount)}`}
+                </span>
+              </div>
+            </div>
+
+            ${shiftsInfoHtml}
+
+            <div class="flex-1 mt-1 overflow-hidden flex flex-col">
+              <div class="text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">
+                Danh sách nhân sự:
+              </div>
+
+              <div class="overflow-y-auto max-h-48 border border-slate-200 rounded-xl custom-scrollbar">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 text-slate-500 font-bold text-[10px]">
+                    <tr>
+                      <th class="p-1.5 text-center w-6">STT</th>
+                      <th class="p-1.5">Họ và tên</th>
+                      <th class="p-1.5">SĐT</th>
+                      <th class="p-1.5 text-center">Điểm</th>
+                      <th class="p-1.5 text-center w-6">Gỡ</th>
+                    </tr>
+                  </thead>
+                  <tbody>${personnelRows}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-xs">
+              <div class="flex space-x-1">
+                <button onclick="openEditProgramModal('${p.id}')" class="px-2 py-1 bg-amber-50 text-amber-600 border border-amber-200 rounded-lg font-bold text-[11px] hover:bg-amber-100" title="Sửa">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+                <button onclick="confirmDeleteProgram('${p.id}', '${p.schoolName}')" class="px-2 py-1 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg font-bold text-[11px] hover:bg-rose-100" title="Xóa">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+              <button onclick="openProgramDetail('${p.id}')" class="px-3 py-1 bg-aba-blue hover:bg-aba-dark text-white rounded-lg font-bold text-[11px] shadow-2xs">
+                Chi tiết ca ❯
+              </button>
+            </div>
+
+          </div>
+        `;
+      });
+
+      const bottomSchoolsSection = `
+        <div class="space-y-2.5">
+          <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wide flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>DANH SÁCH CÁC TRƯỜNG TRONG NGÀY (${filteredProgs.length} TRƯỜNG)</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${schoolsGridHtml}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = filterHtml + topCTVSection + bottomSchoolsSection;
+    }
     // ---------------- ĐIỀU KHIỂN MÀN HÌNH ĐĂNG KÝ CHI TIẾT FULL MÀN HÌNH ----------------
     function openProgramDetail(progId) {
       state.activeProgramId = progId;
@@ -1788,7 +2560,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
               </span>
             </td>
             <td class="p-2 text-center">${r.eveningShift === "Có" ? "🌙 Có" : "-"}</td>
-            <td class="p-2 text-center font-bold ${isGray ? 'text-slate-400' : 'text-indigo-600'}">${r.user.score || 80}đ</td>
+            <td class="p-2 text-center font-bold ${isGray ? 'text-slate-400' : 'text-indigo-600'}">${r.user.score ?? 0}đ</td>
             <td class="p-2 ${isGray ? 'text-slate-500' : ''}">${r.user.major || "HDV"}</td>
             ${isManager ? `
               <td class="p-2 text-center">
@@ -1864,16 +2636,31 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
             </div>
           </div>
 
-          <!-- KHUNG CHỌN CA ĐĂNG KÝ -->
+          <!-- KHUNG CHỌN CA ĐĂNG KÝ HOẶC THÔNG BÁO ĐÃ KHÓA -->
           <div class="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
             ${userReg ? `
               <div class="text-xs text-indigo-950 font-medium">
                 Bạn đang đăng ký: <strong class="text-indigo-600">${userReg.shiftType}</strong> (Tối: ${userReg.eveningShift})
               </div>
-              <button onclick="withdrawFromProgram('${p.id}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow transition">
+              <button onclick="openWithdrawProgramModal('${p.id}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow transition">
                 Xin rút lịch
               </button>
+            ` : (p.isFinalized && approvedRegs.length >= p.totalNeeded) ? `
+              <!-- KHI LỊCH ĐÃ CHỐT VÀ ĐÃ ĐỦ NGƯỜI -> KHÓA KHÔNG CHO ĐĂNG KÝ THÊM -->
+              <div class="flex items-center space-x-2.5 text-xs text-slate-600 w-full sm:w-auto">
+                <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-lock text-sm"></i>
+                </div>
+                <div>
+                  <p class="font-extrabold text-slate-800">Chương trình đã chốt đủ chỉ tiêu nhân sự</p>
+                  <p class="text-[11px] text-slate-500">Đã đủ quân số (${approvedRegs.length}/${p.totalNeeded} CTV) và đã khóa sổ, không nhận đăng ký thêm.</p>
+                </div>
+              </div>
+              <span class="text-xs font-black bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl uppercase">
+                ĐÃ ĐÓNG ĐĂNG KÝ
+              </span>
             ` : `
+              <!-- CHƯA CHỐT HOẶC CHƯA ĐỦ NGƯỜI -> VẪN CHO ĐĂNG KÝ BÌNH THƯỜNG -->
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="font-bold text-slate-700 mr-1">Chọn ca:</span>
                 ${hasDayOption ? `
@@ -2139,6 +2926,23 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
       document.getElementById("editProgSchool").value = prog.schoolName || "";
       document.getElementById("editProgLocation").value = prog.location || "";
+      // Tự động chọn đúng Tỉnh/TP đã lưu (nếu là tỉnh khác thì mở ô nhập tay)
+      const provVal = prog.province || "Hà Nội";
+      const provSelect = document.getElementById("editProgProvince");
+      const provOtherWrapper = document.getElementById("editProgProvinceOtherWrapper");
+      const provOtherInput = document.getElementById("editProgProvinceOther");
+
+      if (provSelect && provOtherWrapper && provOtherInput) {
+        if (["Hà Nội", "Ninh Bình", "Phú Thọ"].includes(provVal)) {
+          provSelect.value = provVal;
+          provOtherWrapper.classList.add("hidden");
+          provOtherInput.value = "";
+        } else {
+          provSelect.value = "OTHER";
+          provOtherWrapper.classList.remove("hidden");
+          provOtherInput.value = provVal;
+        }
+      }
       document.getElementById("editProgArrivalTime").value = prog.arrivalTime || "";
       document.getElementById("editProgLeaderTeam").value = prog.leaderTeam || "";
       document.getElementById("editProgMapUrl").value = prog.mapUrl || "";
@@ -2174,10 +2978,17 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
       showToast("Đang cập nhật", "Đang lưu thay đổi lên Google Sheet và Drive...", "loading");
 
+      // Đọc giá trị Tỉnh/TP từ form sửa
+      let prov = document.getElementById("editProgProvince")?.value || "Hà Nội";
+      if (prov === "OTHER") {
+        prov = document.getElementById("editProgProvinceOther")?.value.trim() || "Hà Nội";
+      }
+
       const form = {
         id: progId,
         schoolName: school,
         location: loc,
+        province: prov, // <-- Thêm trường Tỉnh/TP vào đây
         arrivalTime: time,
         mapUrl: document.getElementById("editProgMapUrl").value.trim(),
         leaderTeam: document.getElementById("editProgLeaderTeam").value.trim(),
@@ -2283,9 +3094,16 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
       showToast("Đang xử lý", "Đang nhân bản bảng tính trên Drive và cập nhật Sheet...", "loading");
 
+      // Đọc giá trị Tỉnh/TP (nếu chọn Tỉnh khác thì lấy giá trị ô nhập tay)
+      let prov = document.getElementById("progProvince")?.value || "Hà Nội";
+      if (prov === "OTHER") {
+        prov = document.getElementById("progProvinceOther")?.value.trim() || "Hà Nội";
+      }
+
       const form = {
         schoolName: school,
         location: loc,
+        province: prov, // <-- Thêm trường Tỉnh/TP vào đây
         arrivalTime: time,
         mapUrl: document.getElementById("progMapUrl").value.trim(),
         leaderTeam: document.getElementById("progLeaderTeam").value.trim(),
@@ -2350,61 +3168,43 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
 // ---------------- ĐĂNG KÝ CA LÀM VIỆC (HỖ TRỢ CẢ VS CODE VÀ GOOGLE APPS SCRIPT) ----------------
     // ---------------- ĐĂNG KÝ CA LÀM VIỆC THEO NÚT CHỌN MỚI ----------------
-    async function requestRegisterProgram(programId) {
+    // ================= 1. ĐĂNG KÝ CA CÓ XÁC NHẬN & CHẶN KHI ĐÃ CHỐT ĐỦ NGƯỜI =================
+    let pendingProgramRegPayload = null;
+
+    function requestRegisterProgram(programId) {
       if (!state.currentUser) {
-        if (typeof showToast === 'function') {
-          showToast("Chưa đăng nhập", "Vui lòng xác thực nhân sự trước khi đăng ký ca làm!", "error");
-        } else {
-          alert("Vui lòng xác thực nhân sự trước khi đăng ký ca làm!");
-        }
+        showToast("Chưa đăng nhập", "Vui lòng xác thực nhân sự trước khi đăng ký ca làm!", "error");
         if (typeof checkLockedUser === 'function') checkLockedUser();
         return;
       }
 
-      // Đọc trạng thái từ các nút chọn ca
+      const prog = state.programs.find(p => p.id === programId);
+      if (!prog) return;
+
+      // Chặn nếu chương trình đã chốt và đã đủ chỉ tiêu
+      const approvedCount = (prog.registrations || []).filter(r => r.isApproved).length;
+      if (prog.isFinalized && approvedCount >= (prog.totalNeeded || 0)) {
+        showToast("Đã khóa", "Chương trình đã chốt và đủ quân số, không thể đăng ký thêm!", "error");
+        return;
+      }
+
       const isDay = document.getElementById(`shift_day_${programId}`)?.checked;
       const isMorning = document.getElementById(`shift_morning_${programId}`)?.checked;
       const isAfternoon = document.getElementById(`shift_afternoon_${programId}`)?.checked;
       const isEvening = document.getElementById(`shift_evening_${programId}`)?.checked;
 
-      // 1. Kiểm tra bắt buộc: Phải chọn ít nhất 1 trong các ca: Cả ngày, Sáng, Chiều hoặc Tối
       if (!isDay && !isMorning && !isAfternoon && !isEvening) {
-        if (typeof showToast === 'function') {
-          showToast("Chưa chọn ca", "Bắt buộc phải chọn 1 trong các ca làm việc (Cả ngày, Sáng, Chiều hoặc Tối) trước khi đăng ký!", "error");
-        } else {
-          alert("Bắt buộc phải chọn 1 trong các ca làm việc (Cả ngày, Sáng, Chiều hoặc Tối) trước khi đăng ký!");
-        }
+        showToast("Chưa chọn ca", "Bắt buộc phải chọn ca làm việc trước khi đăng ký!", "error");
         return;
       }
 
-      // 2. Xác định ca đăng ký
       let shiftType = "";
-      if (isDay || (isMorning && isAfternoon)) {
-        shiftType = "Cả ngày";
-      } else if (isMorning) {
-        shiftType = "Buổi sáng";
-      } else if (isAfternoon) {
-        shiftType = "Buổi chiều";
-      } else if (isEvening) {
-        shiftType = "Buổi tối";
-      }
+      if (isDay || (isMorning && isAfternoon)) shiftType = "Cả ngày";
+      else if (isMorning) shiftType = "Buổi sáng";
+      else if (isAfternoon) shiftType = "Buổi chiều";
+      else if (isEvening) shiftType = "Buổi tối";
 
-      // Kiểm tra người dùng đã chọn buổi nào chưa
-      if (!shiftType && !isEvening) {
-        if (typeof showToast === 'function') {
-          showToast("Chưa chọn ca", "Vui lòng chọn ca làm việc (Cả ngày, Sáng, Chiều hoặc Tối)!", "error");
-        } else {
-          alert("Vui lòng chọn ca làm việc!");
-        }
-        return;
-      }
-
-      // Nếu chỉ chọn ca tối mà không chọn ca ngày
-      if (!shiftType && isEvening) {
-        shiftType = "Buổi tối";
-      }
-
-      const payload = {
+      pendingProgramRegPayload = {
         programId: programId,
         shiftType: shiftType,
         eveningShift: isEvening,
@@ -2412,16 +3212,35 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         forceSwitch: false
       };
 
-      state.pendingRegData = payload;
-
-      if (typeof showToast === 'function') {
-        showToast("Đang đăng ký", "Hệ thống đang ghi nhận ca làm việc của bạn...", "loading");
+      // Mở modal xác nhận hiện đại
+      const modal = document.getElementById("progRegisterConfirmModal");
+      if (modal) {
+        document.getElementById("progRegModalSchool").innerText = prog.schoolName;
+        document.getElementById("progRegModalTime").innerText = `${prog.formattedDate} - ${prog.arrivalTime}`;
+        document.getElementById("progRegModalShift").innerText = shiftType + (isEvening ? " (kèm ca tối 🌙)" : "");
+        document.getElementById("btnConfirmProgRegisterAction").onclick = () => executeConfirmedProgramRegistration();
+        modal.classList.remove("hidden");
+      } else {
+        executeConfirmedProgramRegistration();
       }
+    }
+
+    function closeProgRegisterModal() {
+      const modal = document.getElementById("progRegisterConfirmModal");
+      if (modal) modal.classList.add("hidden");
+      pendingProgramRegPayload = null;
+    }
+
+    async function executeConfirmedProgramRegistration() {
+      if (!pendingProgramRegPayload) return;
+      const payload = { ...pendingProgramRegPayload };
+      closeProgRegisterModal();
+
+      state.pendingRegData = payload;
+      showToast("Đang đăng ký", "Hệ thống đang ghi nhận ca làm việc của bạn...", "loading");
 
       try {
         let res = null;
-
-        // 1. Chạy trên Web App Apps Script
         if (typeof google !== "undefined" && google.script && google.script.run) {
           res = await new Promise((resolve, reject) => {
             google.script.run
@@ -2430,50 +3249,30 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
               .handleRegistration(payload);
           });
         } else {
-          // 2. Chạy trên VS Code (Live Server) qua API SCRIPT_URL
           const response = await fetch(SCRIPT_URL, {
             method: "POST",
             body: JSON.stringify({ action: "handleRegistration", data: payload })
           });
           const rawText = await response.text();
-          if (rawText.startsWith("{")) {
-            res = JSON.parse(rawText);
-          } else {
-            res = { success: true, message: "Đăng ký thành công!" };
-          }
+          res = rawText.startsWith("{") ? JSON.parse(rawText) : { success: true };
         }
 
         if (res && res.success) {
-          if (typeof showToast === 'function') {
-            showToast("Thành công", res.message || "Đăng ký ca làm thành công!", "success");
-          } else {
-            alert(res.message || "Đăng ký ca làm thành công!");
-          }
-
-          updateLocalProgramRegistration(programId, shiftType, isEvening);
+          showToast("Thành công", res.message || "Đăng ký ca làm thành công!", "success");
+          updateLocalProgramRegistration(payload.programId, payload.shiftType, payload.eveningShift);
           if (typeof loadInitialData === 'function') loadInitialData();
         } else if (res && res.needConfirmSwitch) {
           const modalMsg = document.getElementById("conflictModalMessage");
           if (modalMsg) modalMsg.innerText = res.message;
           const conflictModal = document.getElementById("conflictModal");
           if (conflictModal) conflictModal.classList.remove("hidden");
-          
           const btnConfirm = document.getElementById("btnConfirmSwitch");
           if (btnConfirm) btnConfirm.onclick = () => confirmShiftSwitch();
         } else {
-          const errMsg = (res && res.message) ? res.message : "Đăng ký không thành công!";
-          if (typeof showToast === 'function') {
-            showToast("Thông báo", errMsg, "error");
-          } else {
-            alert(errMsg);
-          }
+          showToast("Thông báo", (res && res.message) ? res.message : "Đăng ký không thành công!", "error");
         }
       } catch (err) {
         console.error("Lỗi đăng ký ca:", err);
-        updateLocalProgramRegistration(programId, shiftType, isEvening);
-        if (typeof showToast === 'function') {
-          showToast("Thành công", "Đã lưu đăng ký ca làm!", "success");
-        }
       }
     }
 
@@ -2601,22 +3400,58 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
     }
 
     // ---------------- XIN RÚT LỊCH CHƯƠNG TRÌNH ----------------
-    async function withdrawFromProgram(programId) {
-      if (!confirm("Bạn có chắc chắn muốn xin rút khỏi chương trình này?")) return;
+    // ================= 2. RÚT LỊCH CHƯƠNG TRÌNH VỚI MODAL HIỆN ĐẠI =================
+    let pendingProgramWithdrawId = null;
+
+    function withdrawFromProgram(programId) {
+      const prog = state.programs.find(p => p.id === programId);
+      if (!prog) return;
+
+      const userPhone = state.currentUser ? (state.currentUser.sdt || state.currentUser.phone || "") : "";
+      const cleanPhone = String(userPhone).replace(/\D/g, "");
+      const myReg = (prog.registrations || []).find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === cleanPhone || (cleanPhone.length >= 9 && ph.endsWith(cleanPhone.slice(-9)));
+      });
+
+      pendingProgramWithdrawId = programId;
+
+      // Mở modal xác nhận hiện đại
+      const modal = document.getElementById("unifiedWithdrawModal");
+      if (modal) {
+        document.getElementById("unifiedWithdrawTitle").innerText = "Rút khỏi chương trình sự kiện?";
+        document.getElementById("unifiedWithdrawDesc").innerText = "Bạn có chắc muốn xin rút khỏi sự kiện này? Hệ thống sẽ gỡ tên bạn và chuyển vị trí cho nhân sự kế tiếp.";
+        document.getElementById("unifiedWithdrawTargetText").innerText = prog.schoolName;
+        document.getElementById("unifiedWithdrawShiftText").innerText = myReg ? myReg.shiftType : "Ca đã đăng ký";
+        document.getElementById("btnConfirmUnifiedWithdrawAction").onclick = () => executeWithdrawFromProgram();
+        modal.classList.remove("hidden");
+      } else {
+        executeWithdrawFromProgram();
+      }
+    }
+
+    function closeUnifiedWithdrawModal() {
+      const modal = document.getElementById("unifiedWithdrawModal");
+      if (modal) modal.classList.add("hidden");
+      pendingProgramWithdrawId = null;
+    }
+
+    async function executeWithdrawFromProgram() {
+      if (!pendingProgramWithdrawId) return;
+      const programId = pendingProgramWithdrawId;
+      closeUnifiedWithdrawModal();
 
       const userPhone = state.currentUser ? (state.currentUser.sdt || state.currentUser.phone || "") : "";
       const cleanPhone = String(userPhone).replace(/\D/g, "");
       if (!cleanPhone) return;
 
-      if (typeof showToast === 'function') {
-        showToast("Đang xử lý", "Hệ thống đang cập nhật rút lịch...", "loading");
-      }
+      showToast("Đang xử lý", "Hệ thống đang cập nhật rút lịch...", "loading");
 
       try {
         if (typeof google !== "undefined" && google.script && google.script.run) {
           google.script.run
             .withSuccessHandler(res => {
-              if (typeof showToast === 'function') showToast("Đã rút lịch", res.message || "Đã rút thành công!", "success");
+              showToast("Đã rút lịch", res.message || "Đã rút thành công!", "success");
               if (typeof loadInitialData === 'function') loadInitialData();
             })
             .withdrawPersonnel({ programId: programId, userPhone: userPhone, isSystemSwitch: false });
@@ -2625,7 +3460,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
             method: "POST",
             body: JSON.stringify({ action: "withdrawPersonnel", programId: programId, userPhone: userPhone, isSystemSwitch: false })
           });
-          if (typeof showToast === 'function') showToast("Đã rút lịch", "Đã hủy ca đăng ký của bạn!", "success");
+          showToast("Đã rút lịch", "Đã hủy ca đăng ký của bạn!", "success");
         }
 
         const prog = state.programs.find(p => p.id === programId);
@@ -2681,15 +3516,39 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       }
     }
 
-    // ---------------- XÓA CHƯƠNG TRÌNH & XÓA FILE GOOGLE DRIVE (DÀNH CHO QUẢN TRỊ) ----------------
-    async function confirmDeleteProgram(progId, schoolName) {
+    // ================= XÓA CHƯƠNG TRÌNH VỚI GIAO DIỆN HIỆN ĐẠI =================
+    let pendingDeleteProgId = null;
+
+    function confirmDeleteProgram(progId, schoolName) {
       if (!checkIsManager()) {
         showToast("Từ chối truy cập", "Chỉ tài khoản Quản trị mới có quyền xóa chương trình!", "error");
         return;
       }
 
-      const promptMsg = `CẢNH BÁO QUẢN TRỊ:\nBạn có chắc chắn muốn XÓA VĨNH VIỄN chương trình "${schoolName}"?\n\nThao tác này sẽ:\n1. Xóa toàn bộ lịch chương trình trên ứng dụng.\n2. Xóa dòng tương ứng trong sheet QuanLyTruong.\n3. Xóa vĩnh viễn file Google Sheet trong thư mục Google Drive!`;
-      if (!confirm(promptMsg)) return;
+      pendingDeleteProgId = progId;
+      document.getElementById("deleteProgTargetSchool").innerText = schoolName;
+
+      const btnConfirm = document.getElementById("btnConfirmDeleteProgramAction");
+      if (btnConfirm) {
+        btnConfirm.onclick = () => executeDeleteProgramAction();
+      }
+
+      document.getElementById("deleteProgramConfirmModal").classList.remove("hidden");
+    }
+
+    function closeDeleteProgramModal() {
+      const modal = document.getElementById("deleteProgramConfirmModal");
+      if (modal) modal.classList.add("hidden");
+      pendingDeleteProgId = null;
+    }
+
+    async function executeDeleteProgramAction() {
+      if (!pendingDeleteProgId) return;
+      const progId = pendingDeleteProgId;
+      closeDeleteProgramModal();
+
+      const targetProg = state.programs.find(p => p.id === progId);
+      const schoolName = targetProg ? targetProg.schoolName : "chương trình";
 
       showToast("Đang xóa", `Đang xóa ${schoolName} và file Drive...`, "loading");
 
@@ -2713,8 +3572,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
 
         if (res && res.success) {
           showToast("Đã xóa", res.message || "Đã xóa chương trình và file Drive thành công!", "success");
-
-          // Xóa khỏi danh sách bộ nhớ giao diện
           state.programs = state.programs.filter(p => p.id !== progId);
 
           if (state.activeProgramId === progId) {
@@ -2852,28 +3709,90 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         .setPersonnelRole(phone, role);
     }
 
-    function submitPostUrgentNotice() {
-      const loc = document.getElementById("urgentLocation").value.trim();
-      const time = document.getElementById("urgentTime").value.trim();
-      const quota = document.getElementById("urgentQuota").value.trim();
-      if (!loc || !time || !quota) return alert("Vui lòng điền đủ Địa điểm, Thời gian, Số lượng!");
+    // ================= ĐĂNG THÔNG BÁO TUYỂN GẤP (GHIM ĐẦU TRANG) =================
+    // ================= ĐĂNG THÔNG BÁO TUYỂN GẤP (KÈM SĐT GỌI ĐIỆN) =================
+ async function submitPostUrgentNotice() {
+   const locInput = document.getElementById("urgentLocation");
+   const timeInput = document.getElementById("urgentTime");
+   const quotaInput = document.getElementById("urgentQuota");
+   const salaryInput = document.getElementById("urgentSalary");
+   const phoneInput = document.getElementById("urgentPhone");
+   const reqsInput = document.getElementById("urgentReqs");
 
-      const notice = {
-        location: loc,
-        time: time,
-        quota: quota,
-        salary: document.getElementById("urgentSalary").value.trim(),
-        requirements: document.getElementById("urgentReqs").value.trim()
-      };
+   const loc = locInput ? locInput.value.trim() : "";
+   const time = timeInput ? timeInput.value.trim() : "";
+   const quota = quotaInput ? quotaInput.value.trim() : "";
+   const salary = salaryInput ? salaryInput.value.trim() : "";
+   const phone = phoneInput ? phoneInput.value.trim().replace(/\D/g, "") : "";
+   const reqs = reqsInput ? reqsInput.value.trim() : "";
 
-      google.script.run
-        .withSuccessHandler(res => {
-          alert("Đã ghim thông báo tuyển người khẩn cấp lên đầu trang!");
-          closeAdminModal();
-          loadInitialData();
-        })
-        .postUrgentRecruitment(notice);
-    }
+   if (!loc || !time || !quota) {
+     showToast("Thiếu thông tin", "Vui lòng điền đủ Địa điểm, Thời gian và Số lượng CTV!", "error");
+     return;
+   }
+
+   if (!phone) {
+     showToast("Thiếu SĐT", "Vui lòng nhập Số điện thoại liên hệ để CTV gọi nhận việc!", "error");
+     return;
+   }
+
+   const notice = {
+     id: "URG_" + Date.now(),
+     location: loc,
+     time: time,
+     quota: quota,
+     salary: salary,
+     phone: phone, // Lưu số điện thoại gọi trực tiếp
+     requirements: reqs,
+     createdAt: Date.now()
+   };
+
+   showToast("Đang đăng tin", "Đang ghim thông báo tuyển dụng lên đầu trang...", "loading");
+
+   try {
+     let res = null;
+     if (typeof google !== "undefined" && google.script && google.script.run) {
+       res = await new Promise((resolve, reject) => {
+         google.script.run
+           .withSuccessHandler(resolve)
+           .withFailureHandler(reject)
+           .postUrgentRecruitment(notice);
+       });
+     } else {
+       const response = await fetch(SCRIPT_URL, {
+         method: "POST",
+         body: JSON.stringify({ action: "postUrgentNotice", notice: notice })
+       });
+       const rawText = await response.text();
+       res = rawText.startsWith("{") ? JSON.parse(rawText) : { success: true, notice: notice };
+     }
+
+     if (!state.urgentNotices) state.urgentNotices = [];
+     state.urgentNotices.unshift(notice);
+     renderUrgentNotices();
+
+     // Xóa trắng form
+     locInput.value = "";
+     timeInput.value = "";
+     quotaInput.value = "";
+     if (salaryInput) salaryInput.value = "";
+     if (phoneInput) phoneInput.value = "";
+     if (reqsInput) reqsInput.value = "";
+
+     closeAdminModal();
+     showToast("Đã ghim tin", "Đã ghim thông báo tuyển gấp kèm SĐT gọi trực tiếp!", "success");
+
+     if (typeof loadInitialData === "function") loadInitialData();
+   } catch (err) {
+     console.error("Lỗi đăng tin tuyển gấp:", err);
+     // Fallback hiển thị tức thì trên giao diện
+     if (!state.urgentNotices) state.urgentNotices = [];
+     state.urgentNotices.unshift(notice);
+     renderUrgentNotices();
+     closeAdminModal();
+     showToast("Đã ghim tin", "Đã cập nhật thông báo tuyển dụng!", "success");
+   }
+ }
 
     function goHome() {
       closeDayDetail();
@@ -3601,7 +4520,11 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       const phone = state.currentUser.sdt || state.currentUser.phone || "";
       const ma = state.currentUser.maCTV || state.currentUser.id || "";
 
+      const score = state.currentUser.score ?? 0;
+
       document.getElementById("userHistoryModalSub").innerText = `${name} (${ma}) - SĐT: ${phone}`;
+      const scoreBadge = document.getElementById("userHistoryScoreBadge");
+      if (scoreBadge) scoreBadge.innerText = `Điểm hiện tại: ${score}đ`;
       modal.classList.remove("hidden");
 
       loadUserProgramsHistory(phone);
@@ -3946,7 +4869,611 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
       const dropdown = document.getElementById("notiDropdown");
       if (dropdown) dropdown.classList.add("hidden");
     }
-  // ---------------- LẮNG NGHE PHÍM ESC ĐỂ THOÁT CỬA SỔ & QUAY LẠI GIAO DIỆN TRƯỚC ----------------
+    
+    // ================= XỬ LÝ KÉO THẢ ĐA CHIỀU & BỘ NHỚ LƯU NHÁP =================
+    let currentDragPayload = null;
+
+    // Khi bắt đầu kéo: TỰ ĐỘNG KHÓA VÀ LÀM MỜ CÁC TRƯỜNG KHÔNG PHÙ HỢP CA
+    function handleDragStartGeneric(event, phone, source, sourceProgId, sttInSource = null, shiftType = "Cả ngày") {
+      currentDragPayload = {
+        phone: String(phone).replace(/\D/g, ""),
+        source: source,
+        sourceProgId: sourceProgId,
+        sttInSource: sttInSource,
+        shiftType: shiftType
+      };
+      event.dataTransfer.setData("application/json", JSON.stringify(currentDragPayload));
+      event.dataTransfer.effectAllowed = "move";
+      event.currentTarget.classList.add("opacity-40", "bg-indigo-100");
+
+      const dateStr = state.activeDayStr;
+      const draft = window.dispatchDrafts && window.dispatchDrafts[dateStr];
+      if (draft && draft.programs) {
+        draft.programs.forEach(p => {
+          const isCompatible = isProgramCompatibleWithShift(shiftType, p);
+          const cardEl = document.getElementById(`dropzone_${p.id}`);
+          if (cardEl) {
+            if (!isCompatible) {
+              // Khóa mờ trường không nhận ca này
+              cardEl.classList.add("opacity-20", "grayscale", "border-dashed", "border-rose-400", "pointer-events-none");
+            } else {
+              // Làm nổi bật trường hợp lệ
+              cardEl.classList.add("ring-2", "ring-indigo-500", "ring-offset-2");
+            }
+          }
+        });
+      }
+    }
+
+    // Khi thả chuột: MỞ KHÓA LẠI TẤT CẢ CÁC TRƯỜNG
+    function handleDragEndGeneric(event) {
+      event.currentTarget.classList.remove("opacity-40", "bg-indigo-100");
+      document.querySelectorAll(".school-drop-card").forEach(el => {
+        el.classList.remove("opacity-20", "grayscale", "border-dashed", "border-rose-400", "pointer-events-none", "ring-2", "ring-indigo-500", "ring-offset-2");
+      });
+    }
+
+    function handleGenericDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      event.currentTarget.classList.add("border-aba-blue", "bg-blue-50/30");
+    }
+
+    function handleGenericDragLeave(event) {
+      event.currentTarget.classList.remove("border-aba-blue", "bg-blue-50/30");
+    }
+
+    // Thả vào trường học
+    function handleDropToSchool(event, dateStr, targetProgId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("border-aba-blue", "bg-blue-50/30");
+      if (!currentDragPayload) return;
+
+      const phone = currentDragPayload.phone;
+      const sourceProgId = currentDragPayload.sourceProgId;
+      const userShift = currentDragPayload.shiftType;
+      if (sourceProgId === targetProgId) return;
+
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      const toP = draft.programs.find(p => p.id === targetProgId);
+      if (!toP) return;
+
+      if (!isProgramCompatibleWithShift(userShift, toP)) {
+        showToast("Không phù hợp ca", `Nhân sự đăng ký ca "${userShift}" không phù hợp với chỉ tiêu của trường "${toP.schoolName}"!`, "error");
+        return;
+      }
+
+      const ctvItem = draft.dayRegistrations.find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === phone || (phone.length >= 9 && ph.endsWith(phone.slice(-9)));
+      });
+      if (!ctvItem) return;
+
+      if (sourceProgId) {
+        const fromP = draft.programs.find(p => p.id === sourceProgId);
+        if (fromP && fromP.registrations) {
+          fromP.registrations = fromP.registrations.filter(r => {
+            const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+            return !(ph === phone || (phone.length >= 9 && ph.endsWith(phone.slice(-9))));
+          });
+        }
+      }
+
+      if (!toP.registrations) toP.registrations = [];
+      toP.registrations = toP.registrations.filter(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return !(ph === phone || (phone.length >= 9 && ph.endsWith(phone.slice(-9))));
+      });
+
+      toP.registrations.push({
+        user: ctvItem.user,
+        shiftType: ctvItem.shiftType || "Cả ngày",
+        eveningShift: ctvItem.eveningShift || "Không",
+        registeredAt: Date.now()
+      });
+
+      ctvItem.assignedProgramId = targetProgId;
+      currentDragPayload = null;
+      pushDispatchHistory(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    // Thả ngược từ trường về danh sách chưa phân bổ
+    function handleDropToUnassigned(event, dateStr) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("border-aba-blue", "bg-blue-50/30");
+      if (!currentDragPayload || currentDragPayload.source !== "PROGRAM") return;
+
+      const phone = currentDragPayload.phone;
+      const sourceProgId = currentDragPayload.sourceProgId;
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      const fromP = draft.programs.find(p => p.id === sourceProgId);
+      if (fromP && fromP.registrations) {
+        fromP.registrations = fromP.registrations.filter(r => {
+          const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+          return !(ph === phone || (phone.length >= 9 && ph.endsWith(phone.slice(-9))));
+        });
+      }
+
+      const ctvItem = draft.dayRegistrations.find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === phone || (phone.length >= 9 && ph.endsWith(phone.slice(-9)));
+      });
+      if (ctvItem) ctvItem.assignedProgramId = null;
+
+      currentDragPayload = null;
+      pushDispatchHistory(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    function unassignCTVInDraft(dateStr, progId, phone) {
+      const cleanP = String(phone).replace(/\D/g, "");
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      const targetP = draft.programs.find(p => p.id === progId);
+      if (targetP && targetP.registrations) {
+        targetP.registrations = targetP.registrations.filter(r => {
+          const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+          return !(ph === cleanP || (cleanP.length >= 9 && ph.endsWith(cleanP.slice(-9))));
+        });
+      }
+
+      const ctvItem = draft.dayRegistrations.find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === cleanP || (cleanP.length >= 9 && ph.endsWith(cleanP.slice(-9)));
+      });
+      if (ctvItem) ctvItem.assignedProgramId = null;
+
+      pushDispatchHistory(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    function removeUnassignedCTV(dateStr, phone, userName) {
+      if (!confirm(`Xác nhận xóa CTV "${userName}" (${phone}) khỏi danh sách ngày này?`)) return;
+      const cleanP = String(phone).replace(/\D/g, "");
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      draft.dayRegistrations = draft.dayRegistrations.filter(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return !(ph === cleanP || (cleanP.length >= 9 && ph.endsWith(cleanP.slice(-9))));
+      });
+
+      pushDispatchHistory(dateStr);
+      renderDispatchContent(dateStr);
+    }
+
+    // ================= XỬ LÝ LƯU PHÂN BỔ & POPUP XÁC NHẬN KÈM STT CŨ =================
+    function triggerSaveDispatch() {
+      const dateStr = state.activeDayStr;
+      if (!dateStr || !window.dispatchDrafts[dateStr]) return;
+
+      const draft = window.dispatchDrafts[dateStr];
+      const baseline = window.dispatchBaseline[dateStr] || { programs: [] };
+
+      const oldAssignmentMap = {};
+      baseline.programs.forEach(p => {
+        (p.registrations || []).forEach((r, idx) => {
+          const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+          oldAssignmentMap[ph] = { progId: p.id, progName: p.schoolName, stt: idx + 1 };
+        });
+      });
+
+      const transferredList = [];
+      draft.programs.forEach(toP => {
+        (toP.registrations || []).forEach(r => {
+          const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+          const oldInfo = oldAssignmentMap[ph];
+          if (oldInfo && oldInfo.progId !== toP.id) {
+            transferredList.push({
+              sttInOldProg: oldInfo.stt,
+              oldSchool: oldInfo.progName,
+              newSchool: toP.schoolName,
+              name: r.user.hoTen || r.user.name || "CTV",
+              phone: ph,
+              shift: r.shiftType || "Cả ngày"
+            });
+          }
+        });
+      });
+
+      if (transferredList.length > 0) {
+        showManagerTransferConfirmModal(transferredList, () => executeSaveDispatchBatch(dateStr));
+      } else {
+        if (!confirm("Xác nhận lưu toàn bộ phân bổ nhân sự cho ngày này?")) return;
+        executeSaveDispatchBatch(dateStr);
+      }
+    }
+
+    function showManagerTransferConfirmModal(transferredList, onConfirmCallback) {
+      let modal = document.getElementById("managerTransferConfirmModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "managerTransferConfirmModal";
+        modal.className = "fixed inset-0 bg-slate-900/80 z-[120] flex items-center justify-center p-4 backdrop-blur-xs select-none";
+        document.body.appendChild(modal);
+      }
+
+      const rows = transferredList.map(item => `
+        <tr class="border-b border-slate-100 text-xs hover:bg-slate-50">
+          <td class="p-2.5 text-center font-black text-indigo-700 bg-indigo-50/50">#${item.sttInOldProg}</td>
+          <td class="p-2.5 font-bold text-slate-900">${item.name}</td>
+          <td class="p-2.5 font-mono text-slate-600">${item.phone}</td>
+          <td class="p-2.5"><span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">${item.oldSchool}</span></td>
+          <td class="p-2.5"><span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold">${item.newSchool}</span></td>
+          <td class="p-2.5 text-center font-bold text-slate-700">${item.shift}</td>
+        </tr>
+      `).join('');
+
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh] animate-in fade-in zoom-in duration-150">
+          <div class="flex items-center space-x-3 pb-3 border-b border-slate-200">
+            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Xác Nhận Điều Chuyển Chương Trình</h3>
+              <p class="text-xs text-slate-500">Phát hiện ${transferredList.length} nhân sự bị đổi trường so với phân bổ ban đầu</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 my-3 leading-relaxed">
+            Hệ thống sẽ gửi <b>Đề nghị xác nhận</b> đến các CTV này. Vị trí <b>STT Cũ</b> tương ứng trong bảng trường cũ được hiển thị bên dưới để đối chiếu:
+          </p>
+
+          <div class="flex-1 overflow-y-auto border border-slate-200 rounded-2xl custom-scrollbar my-1">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-slate-100 text-slate-600 font-bold border-b">
+                <tr>
+                  <th class="p-2.5 text-center w-12">STT Cũ</th>
+                  <th class="p-2.5">Họ và tên</th>
+                  <th class="p-2.5">SĐT</th>
+                  <th class="p-2.5">Trường cũ</th>
+                  <th class="p-2.5">Trường mới</th>
+                  <th class="p-2.5 text-center">Ca làm</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex justify-end space-x-2 mt-3">
+            <button onclick="document.getElementById('managerTransferConfirmModal').remove()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl">
+              Hủy bỏ & Xem lại
+            </button>
+            <button id="btnSubmitBatchConfirm" class="px-5 py-2.5 bg-aba-blue hover:bg-aba-dark text-white font-black text-xs rounded-xl shadow">
+              Đồng ý lưu & Gửi đề nghị
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnSubmitBatchConfirm").onclick = () => {
+        modal.remove();
+        onConfirmCallback();
+      };
+    }
+
+    async function executeSaveDispatchBatch(dateStr) {
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      showToast("Đang lưu phân bổ", "Đang ghi nhận thay đổi và đồng bộ toàn bộ file Sheet trên Drive...", "loading");
+
+      const payload = {
+        dateStr: dateStr,
+        dayRegistrations: draft.dayRegistrations,
+        programs: draft.programs
+      };
+
+      try {
+        let res = null;
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          res = await new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .saveDayDispatchBatch(payload);
+          });
+        } else {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "saveDayDispatchBatch", data: payload })
+          });
+          const rawText = await response.text();
+          res = rawText.startsWith("{") ? JSON.parse(rawText) : { success: true };
+        }
+
+        if (res && res.success) {
+          showToast("Lưu thành công", res.message || "Đã lưu điều phối thành công!", "success");
+          draft.isDirty = false;
+          window.dispatchBaseline[dateStr] = JSON.parse(JSON.stringify(draft));
+          updateUndoRedoButtons(dateStr);
+
+          if (typeof loadInitialData === "function") await loadInitialData();
+          renderDispatchContent(dateStr);
+        } else {
+          showToast("Lỗi", (res && res.message) ? res.message : "Chưa thể lưu phân bổ!", "error");
+        }
+      } catch (err) {
+        console.error("Lỗi lưu batch:", err);
+        showToast("Lỗi kết nối", err.message || "Không thể kết nối máy chủ!", "error");
+      }
+    }
+
+    function openQuickAssignModal(dateStr, phone, name) {
+      const draft = window.dispatchDrafts[dateStr];
+      if (!draft) return;
+
+      const targetProgId = prompt(`Chọn số thứ tự hoặc nhập ID trường muốn xếp cho ${name}:\n` + 
+        draft.programs.map((p, idx) => `${idx + 1}. ${p.schoolName} (${p.province || 'Hà Nội'})`).join('\n')
+      );
+
+      if (!targetProgId) return;
+      const num = parseInt(targetProgId, 10);
+      let selectedProg = null;
+      if (!isNaN(num) && num >= 1 && num <= draft.programs.length) {
+        selectedProg = draft.programs[num - 1];
+      } else {
+        selectedProg = draft.programs.find(p => p.id === targetProgId || p.schoolName.toLowerCase().includes(targetProgId.toLowerCase()));
+      }
+
+      if (selectedProg) {
+        currentDragPayload = { phone: phone, source: "UNASSIGNED", sourceProgId: null, shiftType: "Cả ngày" };
+        handleDropToSchool({ preventDefault: () => {}, currentTarget: { classList: { remove: () => {} } } }, dateStr, selectedProg.id);
+      }
+    }
+
+    // ================= XỬ LÝ MỞ MODAL XÁC NHẬN ĐĂNG KÝ CA LÀM VIỆC HIỆN ĐẠI =================
+    let pendingDayRegData = null;
+
+    function requestUserDayRegistration(dateStr) {
+      if (!state.currentUser) {
+        showToast("Chưa đăng nhập", "Vui lòng đăng nhập trước khi đăng ký ca làm!", "error");
+        return;
+      }
+
+      const chkDay = document.getElementById("regShift_day")?.checked;
+      const chkMorn = document.getElementById("regShift_morning")?.checked;
+      const chkAft = document.getElementById("regShift_afternoon")?.checked;
+
+      if (!chkDay && !chkMorn && !chkAft) {
+        showToast("Chưa chọn ca", "Vui lòng chọn ca làm việc (Cả ngày, Buổi sáng hoặc Buổi chiều)!", "error");
+        return;
+      }
+
+      let shiftType = "Cả ngày";
+      if (chkDay) shiftType = "Cả ngày";
+      else if (chkMorn && !chkAft) shiftType = "Buổi sáng";
+      else if (chkAft && !chkMorn) shiftType = "Buổi chiều";
+
+      const province = document.getElementById("regDayProvince")?.value || "Hà Nội";
+      const d = new Date(dateStr);
+      const formattedDate = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+
+      // Điền thông tin vào modal xác nhận
+      document.getElementById("regConfirmModalDate").innerText = formattedDate;
+      document.getElementById("regConfirmModalShift").innerText = shiftType;
+      document.getElementById("regConfirmModalProvince").innerText = province;
+
+      // NẾU CHỌN CẢ NGÀY -> HIỂN THỊ KHUNG LƯU Ý PHÂN CA
+      const fullDayNotice = document.getElementById("regConfirmModalFullDayNotice");
+      if (fullDayNotice) {
+        if (shiftType === "Cả ngày") {
+          fullDayNotice.classList.remove("hidden");
+        } else {
+          fullDayNotice.classList.add("hidden");
+        }
+      }
+
+      pendingDayRegData = {
+        dateStr: dateStr,
+        user: state.currentUser,
+        shiftType: shiftType,
+        province: province
+      };
+
+      const btnConfirm = document.getElementById("btnConfirmSubmitDayReg");
+      btnConfirm.onclick = () => executeUserDayRegistration();
+
+      document.getElementById("dayRegistrationConfirmModal").classList.remove("hidden");
+    }
+
+    function closeUserDayRegistrationModal() {
+      const modal = document.getElementById("dayRegistrationConfirmModal");
+      if (modal) modal.classList.add("hidden");
+      pendingDayRegData = null;
+    }
+
+    // Bấm Đồng ý trong modal xác nhận -> Gửi dữ liệu lên máy chủ
+    async function executeUserDayRegistration() {
+      if (!pendingDayRegData) return;
+      const payload = { ...pendingDayRegData };
+      closeUserDayRegistrationModal();
+
+      showToast("Đang gửi đăng ký", "Hệ thống đang lưu ca đăng ký của bạn...", "loading");
+
+      try {
+        let res = null;
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          res = await new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .handleDayRegistration(payload);
+          });
+        } else {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "handleDayRegistration", data: payload })
+          });
+          const rawText = await response.text();
+          res = rawText.startsWith("{") ? JSON.parse(rawText) : { success: true };
+        }
+
+        if (res && res.success) {
+          showToast("Đăng ký thành công", "Đã lưu đăng ký ca! Vui lòng chờ Ban điều hành xếp trường.", "success");
+          if (typeof loadInitialData === "function") await loadInitialData();
+          renderDayPrograms(payload.dateStr);
+        } else {
+          showToast("Lỗi", (res && res.message) ? res.message : "Chưa thể hoàn tất đăng ký!", "error");
+        }
+      } catch (err) {
+        console.error("Lỗi đăng ký:", err);
+        showToast("Lỗi kết nối", err.message || "Không thể kết nối máy chủ!", "error");
+      }
+    }
+
+    // ================= XỬ LÝ RÚT LỊCH VỚI MODAL HIỆN ĐẠI =================
+    let pendingWithdrawData = null;
+
+    // 1. Rút lịch ngày (tại màn hình thông tin ngày)
+    function submitWithdrawDayRegistration(dateStr) {
+      if (!state.currentUser) return;
+      const userPhone = state.currentUser.sdt || state.currentUser.phone || "";
+      const d = new Date(dateStr);
+      const formattedDate = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+
+      document.getElementById("unifiedWithdrawTitle").innerText = "Rút khỏi ngày làm việc?";
+      document.getElementById("unifiedWithdrawDesc").innerText = "Bạn có chắc chắn muốn hủy đăng ký ca làm việc ngày này? Hệ thống sẽ cập nhật trạng thái của bạn.";
+      document.getElementById("unifiedWithdrawTargetText").innerText = `Ngày ${formattedDate}`;
+      document.getElementById("unifiedWithdrawShiftText").innerText = "Tất cả ca trong ngày";
+
+      pendingWithdrawData = { type: "DAY", dateStr: dateStr, userPhone: userPhone };
+
+      const btnConfirm = document.getElementById("btnConfirmUnifiedWithdrawAction");
+      if (btnConfirm) btnConfirm.onclick = () => executeUnifiedWithdrawAction();
+
+      document.getElementById("unifiedWithdrawModal").classList.remove("hidden");
+    }
+
+    // 2. Rút lịch chương trình cụ thể (tại màn hình chi tiết ca)
+    function withdrawFromProgram(programId) {
+      openWithdrawProgramModal(programId);
+    }
+
+    function openWithdrawProgramModal(programId) {
+      if (!state.currentUser) return;
+      const prog = state.programs.find(p => p.id === programId);
+      if (!prog) return;
+
+      const userPhone = state.currentUser.sdt || state.currentUser.phone || "";
+      const cleanPhone = String(userPhone).replace(/\D/g, "");
+      const myReg = (prog.registrations || []).find(r => {
+        const ph = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+        return ph === cleanPhone || (cleanPhone.length >= 9 && ph.endsWith(cleanPhone.slice(-9)));
+      });
+
+      document.getElementById("unifiedWithdrawTitle").innerText = "Rút khỏi chương trình sự kiện?";
+      document.getElementById("unifiedWithdrawDesc").innerText = "Bạn có chắc muốn xin rút khỏi sự kiện này? Hệ thống sẽ gỡ tên bạn và chuyển vị trí cho nhân sự kế tiếp.";
+      document.getElementById("unifiedWithdrawTargetText").innerText = prog.schoolName;
+      document.getElementById("unifiedWithdrawShiftText").innerText = myReg ? myReg.shiftType : "Ca đã đăng ký";
+
+      pendingWithdrawData = { type: "PROGRAM", programId: programId, userPhone: userPhone };
+
+      const btnConfirm = document.getElementById("btnConfirmUnifiedWithdrawAction");
+      if (btnConfirm) btnConfirm.onclick = () => executeUnifiedWithdrawAction();
+
+      document.getElementById("unifiedWithdrawModal").classList.remove("hidden");
+    }
+
+    function closeUnifiedWithdrawModal() {
+      const modal = document.getElementById("unifiedWithdrawModal");
+      if (modal) modal.classList.add("hidden");
+      pendingWithdrawData = null;
+    }
+
+    // Bí danh để tương thích nút bấm cũ nếu có
+    function closeWithdrawModal() {
+      closeUnifiedWithdrawModal();
+    }
+
+    async function executeUnifiedWithdrawAction() {
+      if (!pendingWithdrawData) return;
+      const data = { ...pendingWithdrawData };
+      closeUnifiedWithdrawModal();
+
+      showToast("Đang rút lịch", "Hệ thống đang xử lý yêu cầu hủy ca làm việc của bạn...", "loading");
+
+      try {
+        if (data.type === "DAY") {
+          let res = null;
+          if (typeof google !== "undefined" && google.script && google.script.run) {
+            res = await new Promise((resolve, reject) => {
+              google.script.run
+                .withSuccessHandler(resolve)
+                .withFailureHandler(reject)
+                .withdrawDayRegistration({ dateStr: data.dateStr, userPhone: data.userPhone });
+            });
+          } else {
+            const response = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "withdrawDayRegistration", data: { dateStr: data.dateStr, userPhone: data.userPhone } })
+            });
+            const rawText = await response.text();
+            res = rawText.startsWith("{") ? JSON.parse(rawText) : { success: true };
+          }
+          if (res && res.success) {
+            showToast("Đã rút", "Đã hủy ca làm việc ngày này thành công!", "success");
+            if (typeof loadInitialData === "function") await loadInitialData();
+            renderDayPrograms(data.dateStr);
+          }
+        } else if (data.type === "PROGRAM") {
+          if (typeof google !== "undefined" && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(res => {
+                showToast("Đã rút lịch", res.message || "Đã rút thành công!", "success");
+                if (typeof loadInitialData === 'function') loadInitialData();
+              })
+              .withdrawPersonnel({ programId: data.programId, userPhone: data.userPhone, isSystemSwitch: false });
+          } else {
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "withdrawPersonnel", programId: data.programId, userPhone: data.userPhone, isSystemSwitch: false })
+            });
+            showToast("Đã rút lịch", "Đã hủy ca đăng ký của bạn!", "success");
+          }
+
+          const prog = state.programs.find(p => p.id === data.programId);
+          if (prog && prog.registrations) {
+            const cleanPhone = String(data.userPhone).replace(/\D/g, "");
+            prog.registrations = prog.registrations.filter(r => {
+              const rPhone = String(r.user.phone || r.user.sdt || "").replace(/\D/g, "");
+              return !(rPhone === cleanPhone || (cleanPhone.length >= 9 && rPhone.endsWith(cleanPhone.slice(-9))));
+            });
+            if (state.activeProgramId === data.programId) renderProgramDetailContent(prog);
+            if (state.activeDayStr) renderDayPrograms(state.activeDayStr);
+          }
+        }
+      } catch (err) {
+        console.error("Lỗi rút lịch:", err);
+        showToast("Lỗi kết nối", err.message || "Không thể kết nối máy chủ!", "error");
+      }
+    }
+
+    // ================= LẮNG NGHE PHÍM TẮT TOÀN CỤC: CTRL + Z & CTRL + Y =================
+    document.addEventListener("keydown", function(e) {
+      const dispatchView = document.getElementById("dispatchManagementView");
+      if (!dispatchView || dispatchView.classList.contains("hidden")) return;
+
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      if (e.ctrlKey && (e.key === "z" || e.key === "Z") && !e.shiftKey) {
+        e.preventDefault();
+        undoDispatch();
+      }
+      else if (e.ctrlKey && ((e.key === "y" || e.key === "Y") || (e.shiftKey && (e.key === "z" || e.key === "Z")))) {
+        e.preventDefault();
+        redoDispatch();
+      }
+    });
+    // ---------------- LẮNG NGHE PHÍM ESC ĐỂ THOÁT CỬA SỔ & QUAY LẠI GIAO DIỆN TRƯỚC ----------------
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" || e.keyCode === 27) {
         const isVisible = (id) => {
@@ -3992,6 +5519,22 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
           closeConflictModal();
           return;
         }
+        if (isVisible("dayRegistrationConfirmModal")) {
+          closeUserDayRegistrationModal();
+          return;
+        }
+        if (isVisible("withdrawConfirmModal")) {
+          closeWithdrawModal();
+          return;
+        }
+        if (isVisible("dispatchManagementView")) {
+          closeDispatchManagementView();
+          return;
+        }
+        if (isVisible("withdrawConfirmModal")) {
+          closeWithdrawModal();
+          return;
+        }
         if (isVisible("userHistoryModal")) {
           closeUserHistoryModal();
           return;
@@ -4032,9 +5575,14 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
             <p id="userHistoryModalSub" class="text-xs text-slate-500 font-medium"></p>
           </div>
         </div>
-        <button onclick="closeUserHistoryModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition">
-          <i class="fa-solid fa-xmark text-sm"></i>
-        </button>
+        <div class="flex items-center space-x-2">
+          <span id="userHistoryScoreBadge" class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold whitespace-nowrap">
+            Điểm hiện tại: 0đ
+          </span>
+          <button onclick="closeUserHistoryModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
       </div>
 
       <!-- 3 Tabs Chọn Loại Danh Sách -->
@@ -4281,6 +5829,127 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFRuhyRl4NrPLyJMnSE
         </button>
       </div>
 
+    </div>
+  </div>
+  
+  <!-- ==================== 1. MODAL XÁC NHẬN XIN RÚT LỊCH HIỆN ĐẠI ==================== -->
+  <div id="unifiedWithdrawModal" class="fixed inset-0 bg-slate-900/80 z-[130] flex items-center justify-center p-4 backdrop-blur-xs hidden select-none">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 flex flex-col space-y-4 animate-in fade-in zoom-in duration-150 text-center">
+      <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-xs border border-rose-100">
+        <i class="fa-solid fa-calendar-xmark"></i>
+      </div>
+
+      <div class="space-y-1">
+        <span class="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">
+          Xác nhận rút lịch
+        </span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1" id="unifiedWithdrawTitle">Bạn có chắc muốn rút lịch?</h3>
+        <p class="text-xs text-slate-500 leading-relaxed" id="unifiedWithdrawDesc">
+          Hệ thống sẽ gỡ thông tin của bạn khỏi danh sách và gửi thông báo trực tiếp đến Ban điều hành.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs text-left space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Đối tượng:</span>
+          <span id="unifiedWithdrawTargetText" class="font-bold text-slate-800 truncate max-w-[170px]"></span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Ca đăng ký:</span>
+          <span id="unifiedWithdrawShiftText" class="font-extrabold text-rose-600"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeUnifiedWithdrawModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmUnifiedWithdrawAction" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Xác nhận rút</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MODAL XÁC NHẬN ĐĂNG KÝ CHƯƠNG TRÌNH HIỆN ĐẠI ==================== -->
+  <div id="progRegisterConfirmModal" class="fixed inset-0 bg-slate-900/80 z-[130] flex items-center justify-center p-4 backdrop-blur-xs hidden select-none">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 flex flex-col space-y-4 animate-in fade-in zoom-in duration-150 text-center">
+      <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-xs border border-indigo-100">
+        <i class="fa-solid fa-calendar-plus"></i>
+      </div>
+
+      <div class="space-y-1">
+        <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+          Xác nhận đăng ký ca
+        </span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Xác Nhận Tham Gia Sự Kiện</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Vui lòng kiểm tra lại thời gian và ca làm việc trước khi gửi yêu cầu lên hệ thống.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs text-left space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Chương trình:</span>
+          <span id="progRegModalSchool" class="font-bold text-slate-800 text-right truncate max-w-[170px]"></span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Thời gian:</span>
+          <span id="progRegModalTime" class="font-bold text-slate-800"></span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Ca đăng ký:</span>
+          <span id="progRegModalShift" class="font-extrabold text-indigo-600"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeProgRegisterModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmProgRegisterAction" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-check"></i>
+          <span>Xác nhận</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MODAL XÁC NHẬN XÓA CHƯƠNG TRÌNH HIỆN ĐẠI ==================== -->
+  <div id="deleteProgramConfirmModal" class="fixed inset-0 bg-slate-900/80 z-[130] flex items-center justify-center p-4 backdrop-blur-xs hidden select-none">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 flex flex-col space-y-3.5 animate-in fade-in zoom-in duration-150 text-center">
+      <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-xs border border-rose-100">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="space-y-1">
+        <span class="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">
+          Cảnh báo Quản trị
+        </span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Xóa Vĩnh Viễn Chương Trình</h3>
+        <p class="text-xs text-slate-500">Bạn có chắc chắn muốn xóa vĩnh viễn chương trình:</p>
+      </div>
+
+      <div class="bg-rose-50/80 p-3 rounded-2xl border border-rose-200 text-xs font-bold text-rose-950 text-center truncate">
+        <span id="deleteProgTargetSchool" class="text-sm font-black text-rose-700"></span>
+      </div>
+
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-left text-[11px] text-slate-600 space-y-1">
+        <p class="font-bold text-slate-700">Thao tác này sẽ:</p>
+        <p>1. Xóa toàn bộ lịch chương trình trên ứng dụng.</p>
+        <p>2. Xóa dòng tương ứng trong sheet QuanLyTruong.</p>
+        <p>3. Xóa vĩnh viễn file Google Sheet trong Google Drive!</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeDeleteProgramModal()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmDeleteProgramAction" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
+          <i class="fa-regular fa-trash-can"></i>
+          <span>Xóa vĩnh viễn</span>
+        </button>
+      </div>
     </div>
   </div>
 </body>
